@@ -54,6 +54,8 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .hero-slides, .hero-slides img { position: absolute; inset: 0; }
 .hero-slides img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease; }
 .hero-slides img.on { opacity: 1; animation: drift 9s linear forwards; }
+.hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.hero-gl.on { opacity: 1; }
 @keyframes drift { from { transform: scale(1.12) translate3d(0, 0, 0); } to { transform: scale(1.02) translate3d(-1%, -1%, 0); } }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,.55) 0%, rgba(20,20,20,0) 28%, rgba(20,20,20,.1) 50%, rgba(20,20,20,.85) 100%); }
 .hero-body { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(40px, 7svh, 80px); }
@@ -70,7 +72,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .now-place { color: var(--soft); }
 .now-bar { display: block; height: 1px; margin-top: 12px; background: rgba(255,255,255,.25); }
 .now-bar i { display: block; height: 100%; background: var(--sand); transform-origin: right; transform: scaleX(0); }
-.now-bar i.run { animation: bar 6s linear forwards; }
+.now-bar i.run { animation: bar 7s linear forwards; }
 @keyframes bar { to { transform: scaleX(1); } }
 @keyframes rise { to { transform: none; } }
 @keyframes fade { to { opacity: 1; } }

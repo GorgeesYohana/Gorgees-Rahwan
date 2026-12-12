@@ -6,20 +6,97 @@
   const bySlug = s => P.find(p => p.slug === s);
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
-  /* Hero: full-screen renders, slow drift and crossfade */
-  const heroSet = ["verda-padel-club-reception", "jewelry-shop", "master-bedroom-private-villa", "library-caf-outdoor-seating", "villa-kitchen-dining", "sipsense-coffee-shop"].map(bySlug).filter(Boolean);
+  /* Hero: each render moves like a camera shot. A depth map of the render
+     drives a WebGL parallax, so near objects move more than far ones. */
+  const heroSet = [
+    ["verda-padel-club-reception", "img/d05.webp", "push"],
+    ["jewelry-shop", "img/d06.webp", "truck"],
+    ["master-bedroom-private-villa", "img/d12.webp", "dolly"],
+    ["library-caf-outdoor-seating", "img/d02.webp", "crane"],
+    ["villa-kitchen-dining", "img/d10.webp", "orbit"],
+    ["sipsense-coffee-shop", "img/d03.webp", "push"],
+  ].map(([slug, depth, move]) => ({ p: bySlug(slug), depth, move })).filter(x => x.p);
+  const SHOT = 8400, FADE = 1400; // each shot plays 8.4 s; a new one starts every 7 s
   const slides = $("#heroSlides"), nowT = $("#nowTitle"), nowP = $("#nowPlace"), nowBar = $("#nowBar");
-  heroSet.forEach((p, i) => { const im = new Image(); im.src = p.images[0]; im.alt = ""; if (i > 0) im.loading = "lazy"; slides.appendChild(im); });
-  const imgs = [...slides.children];
-  let hi = -1;
-  function nextHero() {
-    hi = (hi + 1) % heroSet.length;
-    imgs.forEach((im, i) => { if (i === hi) { im.classList.remove("on"); void im.offsetWidth; im.classList.add("on"); } else im.classList.remove("on"); });
-    nowT.textContent = heroSet[hi].title; nowP.textContent = heroSet[hi].location;
+  const caption = i => {
+    nowT.textContent = heroSet[i].p.title; nowP.textContent = heroSet[i].p.location;
     nowBar.classList.remove("run"); void nowBar.offsetWidth; if (!reduce) nowBar.classList.add("run");
+  };
+  // Camera paths: t goes 0..1 over a shot. off = sideways/vertical camera move, push = move forward.
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const MOVES = {
+    push:  t => ({ x: 0, y: -.004 * t, push: .02 + .11 * ease(t) }),
+    dolly: t => ({ x: .012 - .024 * ease(t), y: 0, push: .05 + .06 * ease(t) }),
+    truck: t => ({ x: -.032 + .064 * ease(t), y: 0, push: .06 }),
+    crane: t => ({ x: 0, y: .02 - .04 * ease(t), push: .05 + .03 * t }),
+    orbit: t => ({ x: .03 * Math.sin((ease(t) - .5) * 2.4), y: .006 * Math.cos(ease(t) * 3), push: .07 }),
+  };
+  const gl = !reduce && (() => { try { const c = document.createElement("canvas"); return c.getContext("webgl", { premultipliedAlpha: false, antialias: false }) ? c : null; } catch (e) { return null; } })();
+  if (gl) startGL(gl); else startStill();
+
+  function startStill() {
+    heroSet.forEach((x, i) => { const im = new Image(); im.src = x.p.images[0]; im.alt = ""; if (i) im.loading = "lazy"; slides.appendChild(im); });
+    const imgs = [...slides.children]; let hi = -1;
+    const next = () => { hi = (hi + 1) % heroSet.length; imgs.forEach((im, i) => { im.classList.toggle("on", i === hi); }); caption(hi); };
+    next();
+    if (!reduce) setInterval(() => { if (!document.hidden && scrollY < innerHeight) next(); }, SHOT - FADE);
   }
-  nextHero();
-  if (!reduce) setInterval(() => { if (!document.hidden && scrollY < innerHeight && !document.body.classList.contains("in-project")) nextHero(); }, 6000);
+
+  function startGL(cv) {
+    const g = cv.getContext("webgl");
+    slides.appendChild(cv); cv.className = "hero-gl";
+    const vs = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}";
+    const fs = `precision mediump float;varying vec2 v;uniform sampler2D img,dep;uniform vec2 cover,off;uniform float push,alpha;
+      void main(){vec2 uv=(v-.5)*cover+.5;vec2 p=uv;float d=0.;
+        for(int i=0;i<4;i++){d=texture2D(dep,p).r;p=(uv-.5)/(1.+push*(.35+d))+.5-off*(d-.35);}
+        gl_FragColor=vec4(texture2D(img,clamp(p,.001,.999)).rgb,alpha);}`;
+    const sh = (t, src) => { const s = g.createShader(t); g.shaderSource(s, src); g.compileShader(s); return s; };
+    const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, vs)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(pr);
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) { cv.remove(); return startStill(); }
+    g.useProgram(pr);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+    const aLoc = g.getAttribLocation(pr, "a"); g.enableVertexAttribArray(aLoc); g.vertexAttribPointer(aLoc, 2, g.FLOAT, false, 0, 0);
+    const U = n => g.getUniformLocation(pr, n);
+    g.uniform1i(U("img"), 0); g.uniform1i(U("dep"), 1);
+    g.enable(g.BLEND); g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
+    const tex = im => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, im); return t; };
+    const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+    const ready = [];
+    const prep = async i => { if (ready[i] !== undefined) return ready[i];
+      ready[i] = null; const [im, dp] = await Promise.all([loadImg(heroSet[i].p.images[0]), loadImg(heroSet[i].depth)]);
+      try { ready[i] = im && dp ? { img: tex(im), dep: tex(dp), w: im.width, h: im.height } : false; } catch (e) { ready[i] = false; } return ready[i]; };
+    const size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); g.viewport(0, 0, cv.width, cv.height); };
+    addEventListener("resize", size);
+    const draw = (i, t, a) => { const r = ready[i]; if (!r) return;
+      const ca = cv.width / cv.height, ia = r.w / r.h;
+      g.uniform2f(U("cover"), ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
+      const m = MOVES[heroSet[i].move](clamp(t));
+      g.uniform2f(U("off"), m.x, m.y); g.uniform1f(U("push"), m.push); g.uniform1f(U("alpha"), a);
+      g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, r.img); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, r.dep);
+      g.drawArrays(g.TRIANGLE_STRIP, 0, 4); };
+    let cur = 0, start = 0, paused = 0;
+    (async () => {
+      if (!(await prep(0))) { cv.remove(); return startStill(); } size(); start = performance.now(); caption(0); cv.classList.add("on");
+      prep(1);
+      const loop = now => {
+        const visible = !document.hidden && scrollY < innerHeight && !document.body.classList.contains("in-project");
+        if (!visible) { if (!paused) paused = now; requestAnimationFrame(loop); return; }
+        if (paused) { start += now - paused; paused = 0; }
+        let el = now - start;
+        const nx = (cur + 1) % heroSet.length;
+        if (el > SHOT && ready[nx]) { cur = nx; start += SHOT - FADE; el -= SHOT - FADE; caption(cur); prep((cur + 1) % heroSet.length); }
+        g.clearColor(.13, .13, .13, 1); g.clear(g.COLOR_BUFFER_BIT);
+        draw(cur, el / SHOT, 1);
+        if (el > SHOT - FADE && ready[nx]) draw(nx, (el - SHOT + FADE) / SHOT, clamp((el - (SHOT - FADE)) / FADE));
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    })();
+  }
 
   /* Top bar: solid after the hero, hides on scroll down */
   const bar = $("#bar"); let lastY = 0;
