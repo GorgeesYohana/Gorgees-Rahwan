@@ -1,4 +1,4 @@
-# Gorgees Yohana, Architect
+# Avahî Studio
 
 Portfolio website. Static HTML/CSS/JS, no build step.
 

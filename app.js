@@ -112,7 +112,7 @@
       <a class="p-next" href="#project-${n.slug}"><small>Next project</small><strong>${esc(n.title)}</strong></a>`;
     view.hidden = false;
     document.body.classList.add("in-project");
-    document.title = `${p.title} | Gorgees Yohana`;
+    document.title = `${p.title} | Avahî Studio`;
     scrollTo(0, 0);
     const h1 = $("h1", view); h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true });
     view.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(p.images, +b.dataset.k)));
@@ -120,7 +120,7 @@
   }
   function closeProject(target) {
     const wasOpen = document.body.classList.contains("in-project");
-    if (wasOpen) { view.hidden = true; view.innerHTML = ""; document.body.classList.remove("in-project"); document.title = "Gorgees Yohana, Architect"; }
+    if (wasOpen) { view.hidden = true; view.innerHTML = ""; document.body.classList.remove("in-project"); document.title = "Avahî Studio | Architecture and 3D visualization, Duhok"; }
     const el = target && document.getElementById(target);
     if (el) el.scrollIntoView({ behavior: wasOpen ? "instant" : "smooth" });
     else if (wasOpen) scrollTo(0, lastScroll);

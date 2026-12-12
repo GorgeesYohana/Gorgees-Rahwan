@@ -42,6 +42,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .bar.solid { background: rgba(34, 34, 33, .92); backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
 .bar.away { transform: translateY(-100%); }
 .mark { font-family: "Space Grotesk"; font-weight: 500; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
+.mark span { color: var(--sand); font-weight: 400; }
 .bar nav { display: flex; gap: 32px; font-size: 15px; }
 .bar nav a { text-decoration: none; opacity: .85; }
 .bar nav a:hover { opacity: 1; color: var(--sand); }
@@ -143,6 +144,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .portrait { width: 100%; max-width: 380px; aspect-ratio: 3/4; object-fit: cover; object-position: center 15%; }
 .about-body { max-width: 68ch; }
 .about h2 { font-size: clamp(36px, 5vw, 76px); letter-spacing: -.04em; }
+.about .who { margin-top: 10px; color: var(--mute); }
 .about .lead { font-family: "Space Grotesk"; font-size: clamp(20px, 2vw, 26px); line-height: 1.4; margin: 28px 0 20px; }
 .about p { color: #45423D; }
 .facts { margin-top: 32px; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
