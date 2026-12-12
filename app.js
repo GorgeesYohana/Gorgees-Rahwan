@@ -5,74 +5,89 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const bySlug = s => P.find(p => p.slug === s);
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-  const load = src => new Promise(res => { const i = new Image(); i.onload = i.onerror = () => res(i); i.src = src; });
 
-  /* 1. Hero: line drawing appears, then the render sweeps in behind a sand line */
-  const heroSet = ["supermarket", "jewelry-shop", "library-caf-outdoor-seating", "living-area-prime-view-towers", "master-bedroom-private-villa"].map(bySlug).filter(Boolean);
-  const frame = $("#heroFrame"), cap = $("#heroCap");
-  const cut = document.createElement("div"); cut.className = "cut"; frame.appendChild(cut);
-  let hi = 0, layers = [];
-  async function showHero(i) {
-    const p = heroSet[i];
-    const [sk, rd] = await Promise.all([load(p.sketch), load(p.images[0])]);
-    sk.className = "sk"; sk.alt = "";
-    rd.className = "rd"; rd.alt = `${p.title}, ${p.location}`;
-    frame.insertBefore(sk, cut); frame.insertBefore(rd, cut);
-    cap.innerHTML = `<a href="#project-${p.slug}">${esc(p.title)}</a>, ${esc(p.location)}`;
-    const old = layers; layers = [sk, rd];
-    if (reduce) { sk.classList.add("in"); rd.classList.add("in"); old.forEach(o => o.remove()); return; }
-    requestAnimationFrame(() => requestAnimationFrame(() => sk.classList.add("in")));
-    setTimeout(() => { rd.classList.add("in"); cut.classList.remove("go"); void cut.offsetWidth; cut.classList.add("go"); }, 1300);
-    setTimeout(() => old.forEach(o => o.remove()), 3200);
+  /* Hero: full-screen renders, slow drift and crossfade */
+  const heroSet = ["verda-padel-club-reception", "jewelry-shop", "master-bedroom-private-villa", "library-caf-outdoor-seating", "villa-kitchen-dining", "sipsense-coffee-shop"].map(bySlug).filter(Boolean);
+  const slides = $("#heroSlides"), nowT = $("#nowTitle"), nowP = $("#nowPlace"), nowBar = $("#nowBar");
+  heroSet.forEach((p, i) => { const im = new Image(); im.src = p.images[0]; im.alt = ""; if (i > 0) im.loading = "lazy"; slides.appendChild(im); });
+  const imgs = [...slides.children];
+  let hi = -1;
+  function nextHero() {
+    hi = (hi + 1) % heroSet.length;
+    imgs.forEach((im, i) => { if (i === hi) { im.classList.remove("on"); void im.offsetWidth; im.classList.add("on"); } else im.classList.remove("on"); });
+    nowT.textContent = heroSet[hi].title; nowP.textContent = heroSet[hi].location;
+    nowBar.classList.remove("run"); void nowBar.offsetWidth; if (!reduce) nowBar.classList.add("run");
   }
-  setTimeout(() => showHero(0), reduce ? 0 : 500);
-  if (!reduce) setInterval(() => { if (!document.body.classList.contains("in-project") && !document.hidden && scrollY < innerHeight) { hi = (hi + 1) % heroSet.length; showHero(hi); } }, 8000);
+  nextHero();
+  if (!reduce) setInterval(() => { if (!document.hidden && scrollY < innerHeight && !document.body.classList.contains("in-project")) nextHero(); }, 6000);
 
-  /* 2. Featured: each render opens out of the last while the screen holds still */
-  const featSet = ["jewelry-shop", "living-area-prime-view-towers", "master-bedroom-private-villa", "verda-padel-club-reception"].map(bySlug).filter(Boolean);
-  const feat = $("#featured"), featFigs = $("#featFigs"), featCount = $("#featCount");
-  feat.style.setProperty("--n", featSet.length + 1);
-  featFigs.innerHTML = featSet.map(p => `<figure><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy">
-    <figcaption><a href="#project-${p.slug}"><h3>${esc(p.title.split(",")[0])}</h3><span>${esc(p.location)} · ${esc(p.type)}</span></a></figcaption></figure>`).join("");
-  const figs = [...featFigs.children];
+  /* Top bar: solid after the hero, hides on scroll down */
+  const bar = $("#bar"); let lastY = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    bar.classList.toggle("solid", y > innerHeight * .6);
+    bar.classList.toggle("away", y > innerHeight && y > lastY + 4);
+    if (y < lastY - 4) bar.classList.remove("away");
+    lastY = y;
+  }, { passive: true });
 
-  /* 3. All projects: scrolling down walks the gallery sideways */
-  const walk = $("#walk"), track = $("#track"), walkBar = $("#walkBar");
-  track.innerHTML = P.map(p => `<a class="card" href="#project-${p.slug}">
-      <div class="ph"><img src="${p.images[0]}" alt="" loading="lazy"><img class="sk" src="${p.sketch}" alt="" loading="lazy"></div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.location)} · ${esc(p.type)}</p></a>`).join("");
-  const cards = [...track.children];
-  const sizeWalk = () => walk.style.setProperty("--len", Math.max(0, track.scrollWidth - innerWidth) + "px");
-  addEventListener("resize", sizeWalk); addEventListener("load", sizeWalk); sizeWalk();
+  /* Intro statement: words light up as you read down */
+  const intro = $("#introText");
+  intro.innerHTML = intro.textContent.trim().split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(" ");
+  const words = [...intro.querySelectorAll(".w")];
 
-  function frameLoop() {
-    if (!document.body.classList.contains("in-project")) {
-      const vh = innerHeight;
-      const rf = feat.getBoundingClientRect();
-      if (rf.bottom > 0 && rf.top < vh) {
-        const seg = clamp(-rf.top / (rf.height - vh)) * figs.length;
-        figs.forEach((f, i) => {
-          const open = i === 0 ? 1 : clamp((seg - i + .3) / .4);
-          f.style.setProperty("--i", (50 * (1 - open)).toFixed(2) + "%");
-          f.style.setProperty("--z", (1.15 - .15 * open).toFixed(3));
-          const nxt = i === figs.length - 1 ? 0 : clamp((seg - i - .7) / .4); const show = clamp((open - .9) * 10) * (1 - clamp(nxt * 6));
-          f.style.setProperty("--o", show.toFixed(2));
-          f.style.setProperty("--t", (40 * (1 - show)).toFixed(1) + "px");
-        });
-        featCount.textContent = `${Math.min(figs.length, Math.floor(seg + .3) + 1)} / ${figs.length}`;
-      }
-      const rw = walk.getBoundingClientRect();
-      if (rw.bottom > 0 && rw.top < vh) {
-        const pr = clamp(-rw.top / (rw.height - vh));
-        track.style.transform = `translateX(${(-(track.scrollWidth - innerWidth) * pr).toFixed(1)}px)`;
-        walkBar.style.setProperty("--pr", pr.toFixed(3));
-        cards.forEach(cd => { const r = cd.getBoundingClientRect(); if (r.right < 0 || r.left > innerWidth) return; const off = (r.left + r.width / 2 - innerWidth / 2) / innerWidth; cd.style.setProperty("--px", (-off * 8).toFixed(2) + "%"); });
-      }
+  /* Selected projects */
+  const featSlugs = ["jewelry-shop", "verda-padel-club-reception", "library-caf-outdoor-seating", "master-bedroom-private-villa", "sipsense-coffee-shop", "villa-kitchen-dining"];
+  $("#featGrid").innerHTML = featSlugs.map(bySlug).filter(Boolean).map(p => `
+    <a class="tile" href="#project-${p.slug}">
+      <div class="ph"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy"><span class="view" aria-hidden="true">View</span></div>
+      <div class="cap"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.location)}, ${esc(p.type)}</span></div>
+    </a>`).join("");
+  $("#allList").innerHTML = P.map(p => `<li><a href="#project-${p.slug}"><strong>${esc(p.title)}</strong><span>${esc(p.location)}</span><span>${esc(p.type)}</span><img src="${p.images[0]}" alt="" loading="lazy"></a></li>`).join("");
+  const more = $("#moreBtn"), all = $("#all");
+  more.addEventListener("click", () => {
+    const open = all.hidden; all.hidden = !open;
+    more.setAttribute("aria-expanded", open); more.textContent = open ? "Show fewer projects" : "See all 18 projects";
+    if (open) all.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+
+  /* Reveal tiles and count numbers when they come into view */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target; io.unobserve(t);
+    if (t.classList.contains("tile")) t.classList.add("seen");
+    if (t.dataset.n && !reduce) {
+      const n = +t.dataset.n, suf = t.dataset.s || "", t0 = performance.now();
+      const step = now => { const k = clamp((now - t0) / 1400); t.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
     }
-    requestAnimationFrame(frameLoop);
+  }), { threshold: .2 });
+  document.querySelectorAll(".tile, .numbers strong").forEach(el => io.observe(el));
+
+  /* Services: a render follows the cursor over each row */
+  const peek = $("#servPeek"), peekImg = $("img", peek), serv = $("#services");
+  $("#servList").querySelectorAll("li").forEach(li => {
+    li.addEventListener("mouseenter", () => { peekImg.src = li.dataset.img; peek.classList.add("on"); });
+    li.addEventListener("mouseleave", () => peek.classList.remove("on"));
+  });
+  serv.addEventListener("mousemove", e => { const r = serv.getBoundingClientRect(); peek.style.left = (e.clientX - r.left) + "px"; peek.style.top = (e.clientY - r.top) + "px"; });
+
+  /* Scroll-linked: intro words and contact parallax */
+  const contactBg = $(".contact-bg");
+  function frame() {
+    if (!document.body.classList.contains("in-project")) {
+      const vh = innerHeight, ri = intro.getBoundingClientRect();
+      if (ri.top < vh && ri.bottom > 0) {
+        const k = clamp((vh * .85 - ri.top) / (ri.height + vh * .2));
+        const lit = Math.round(k * words.length);
+        words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+      }
+      const rc = contactBg.parentElement.getBoundingClientRect();
+      if (rc.top < vh && rc.bottom > 0) contactBg.style.setProperty("--py", ((rc.top / vh) * -8).toFixed(2) + "%");
+    }
+    requestAnimationFrame(frame);
   }
-  if (!reduce) requestAnimationFrame(frameLoop);
-  else figs.forEach(f => { f.style.setProperty("--o", 1); f.style.setProperty("--t", "0px"); });
+  if (reduce) words.forEach(w => w.classList.add("lit")); else requestAnimationFrame(frame);
 
   /* Project pages */
   const view = $("#project");
@@ -83,7 +98,7 @@
     const p = P[i], n = P[(i + 1) % P.length];
     if (!document.body.classList.contains("in-project")) lastScroll = scrollY;
     view.innerHTML = `
-      <div class="p-hero"><img class="sk" src="${p.sketch}" alt=""><img class="rd" src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}"><div class="cut"></div></div>
+      <div class="p-hero"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}"></div>
       <div class="p-head">
         <div><a class="p-back" href="#work">Back to all projects</a><h1>${esc(p.title)}</h1><p class="desc">${esc(p.text)}</p></div>
         <dl class="p-meta">
@@ -101,11 +116,11 @@
     scrollTo(0, 0);
     const h1 = $("h1", view); h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true });
     view.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(p.images, +b.dataset.k)));
-    $(".p-hero .rd", view).addEventListener("click", () => openLb(p.images, 0));
+    $(".p-hero img", view).addEventListener("click", () => openLb(p.images, 0));
   }
   function closeProject(target) {
     const wasOpen = document.body.classList.contains("in-project");
-    if (wasOpen) { view.hidden = true; view.innerHTML = ""; document.body.classList.remove("in-project"); document.title = "Gorgees Yohana, Architect"; sizeWalk(); }
+    if (wasOpen) { view.hidden = true; view.innerHTML = ""; document.body.classList.remove("in-project"); document.title = "Gorgees Yohana, Architect"; }
     const el = target && document.getElementById(target);
     if (el) el.scrollIntoView({ behavior: wasOpen ? "instant" : "smooth" });
     else if (wasOpen) scrollTo(0, lastScroll);
