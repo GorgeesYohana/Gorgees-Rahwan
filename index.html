@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gorgees Yohana, Architect</title>
+<meta name="description" content="Portfolio of Gorgees Yohana, architect and site engineer in Duhok, Kurdistan Region of Iraq. Interior, exterior and landscape design with photorealistic 3D visualization.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Gorgees Yohana, home">GY</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h1 class="hero-name"><span class="line"><span>Gorgees</span></span><span class="line"><span>Yohana</span></span></h1>
+      <p class="hero-role">Architect and site engineer. I design interiors, exteriors and landscapes, and render them before a single wall goes up.</p>
+      <p class="hero-meta">Duhok, Kurdistan Region of Iraq</p>
+    </div>
+    <figure class="hero-media">
+      <div class="hero-frame" id="heroFrame"></div>
+      <figcaption id="heroCap"></figcaption>
+    </figure>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="workTitle">
+    <div class="work-head">
+      <h2 id="workTitle">Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="on" data-f="all" aria-pressed="true">All</button>
+        <button data-f="Residential" aria-pressed="false">Residential</button>
+        <button data-f="Commercial" aria-pressed="false">Commercial &amp; public</button>
+      </div>
+    </div>
+    <ol class="index" id="index"></ol>
+    <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <img class="portrait" src="img/portrait.webp" alt="Gorgees Yohana on a construction site in a hard hat and safety vest" width="374" height="663" loading="lazy">
+    <div class="about-body">
+      <h2 id="aboutTitle">About</h2>
+      <p class="lead">I hold a Bachelor's in Architectural Engineering from the American University of Kurdistan (2022) and a Master's in Architecture &amp; Sustainability from the University of Kurdistan Hawler (2026).</p>
+      <p>My work moves between the drawing board and the building site. I've supervised construction on Florya City in Erbil, worked on high-rise towers and a 270-villa development in Duhok, and contributed to the American University of Kurdistan masterplan. Alongside site work I design interiors and exteriors and produce photorealistic visualization in 3ds Max and Corona, enhanced with AI tools, for clients in Iraq, Türkiye and Germany. Since January 2026 I've been working as a freelance architect.</p>
+      <dl class="facts">
+        <div><dt>Software</dt><dd>Autodesk AutoCAD, Autodesk 3ds Max, Chaos Corona Renderer, AI-assisted design</dd></div>
+        <div><dt>Languages</dt><dd>Aramaic, Kurdish, Arabic, English</dd></div>
+      </dl>
+      <div class="cv">
+        <a class="btn" href="cv/Gorgees-Yohana-Resume.pdf" download>Download resume</a>
+        <a class="btn ghost" href="cv/Gorgees-Yohana-Resume-ATS.pdf" download>Plain-text version</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">Have a project in mind?</h2>
+    <a class="big" href="mailto:gorgees.yohana@gmail.com">gorgees.yohana@gmail.com</a>
+    <a class="phone" href="tel:+9647507802121">+964 750 780 2121</a>
+  </section>
+</main>
+
+<article class="project" id="project" hidden aria-live="polite"></article>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" aria-label="Close image">Close</button>
+  <button class="lb-prev" aria-label="Previous image">Previous</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next image">Next</button>
+</div>
+
+<footer class="foot"><span>© 2026 Gorgees Yohana</span><a href="#top">Back to top</a></footer>
+
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
