@@ -41,8 +41,9 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .bar { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--pad); color: #fff; transition: background .4s, padding .4s, transform .5s var(--ease); }
 .bar.solid { background: rgba(34, 34, 33, .92); backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
 .bar.away { transform: translateY(-100%); }
-.mark { font-family: "Space Grotesk"; font-weight: 500; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
-.mark span { color: var(--sand); font-weight: 400; }
+.mark { display: inline-flex; align-items: center; justify-self: start; text-decoration: none; }
+.mark img { display: block; height: 48px; width: auto; transition: height .4s var(--ease); }
+.bar.solid .mark img, body.in-project .mark img { height: 40px; }
 .bar nav { display: flex; gap: 32px; font-size: 15px; }
 .bar nav a { text-decoration: none; opacity: .85; }
 .bar nav a:hover { opacity: 1; color: var(--sand); }
@@ -207,6 +208,7 @@ body.in-project .bar { background: rgba(34, 34, 33, .92); }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .bar-cta { padding: 9px 16px; font-size: 14px; }
+  .mark img, .bar.solid .mark img, body.in-project .mark img { height: 32px; }
   .hero-row { flex-direction: column; align-items: start; }
   .hero-now { left: var(--pad); right: auto; text-align: left; top: 84px; }
   .now-bar i { transform-origin: left; }
