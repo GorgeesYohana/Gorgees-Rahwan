@@ -13,7 +13,8 @@ window.PROJECTS = [
    "img/p01-4.webp",
    "img/p01-5.webp",
    "img/p01-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-01.webp"
  },
  {
   "slug": "library-caf-outdoor-seating",
@@ -29,7 +30,8 @@ window.PROJECTS = [
    "img/p02-4.webp",
    "img/p02-5.webp",
    "img/p02-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-02.webp"
  },
  {
   "slug": "sipsense-coffee-shop",
@@ -46,7 +48,8 @@ window.PROJECTS = [
    "img/p03-4.webp",
    "img/p03-5.webp",
    "img/p03-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-03.webp"
  },
  {
   "slug": "physical-therapy-center",
@@ -63,7 +66,8 @@ window.PROJECTS = [
    "img/p04-4.webp",
    "img/p04-5.webp",
    "img/p04-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-04.webp"
  },
  {
   "slug": "verda-padel-club-reception",
@@ -79,7 +83,8 @@ window.PROJECTS = [
    "img/p05-3.webp",
    "img/p05-5.webp",
    "img/p05-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-05.webp"
  },
  {
   "slug": "jewelry-shop",
@@ -93,7 +98,8 @@ window.PROJECTS = [
    "img/p06-1.webp",
    "img/p06-2.webp",
    "img/p06-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-06.webp"
  },
  {
   "slug": "villa-bathroom",
@@ -109,7 +115,8 @@ window.PROJECTS = [
    "img/p07-4.webp",
    "img/p07-5.webp",
    "img/p07-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-07.webp"
  },
  {
   "slug": "master-bedroom-prime-village",
@@ -126,7 +133,8 @@ window.PROJECTS = [
    "img/p08-4.webp",
    "img/p08-5.webp",
    "img/p08-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-08.webp"
  },
  {
   "slug": "bathroom-prime-village",
@@ -140,7 +148,8 @@ window.PROJECTS = [
    "img/p09-1.webp",
    "img/p09-3.webp",
    "img/p09-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-09.webp"
  },
  {
   "slug": "villa-kitchen-dining",
@@ -157,7 +166,8 @@ window.PROJECTS = [
    "img/p10-4.webp",
    "img/p10-5.webp",
    "img/p10-6.webp"
-  ]
+  ],
+  "sketch": "img/sk-10.webp"
  },
  {
   "slug": "boy-s-bedroom-private-villa",
@@ -171,7 +181,8 @@ window.PROJECTS = [
    "img/p11-1.webp",
    "img/p11-2.webp",
    "img/p11-3.webp"
-  ]
+  ],
+  "sketch": "img/sk-11.webp"
  },
  {
   "slug": "master-bedroom-private-villa",
@@ -186,7 +197,8 @@ window.PROJECTS = [
    "img/p12-2.webp",
    "img/p12-3.webp",
    "img/p12-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-12.webp"
  },
  {
   "slug": "living-area-prime-view-towers",
@@ -200,7 +212,8 @@ window.PROJECTS = [
    "img/p13-1.webp",
    "img/p13-2.webp",
    "img/p13-3.webp"
-  ]
+  ],
+  "sketch": "img/sk-13.webp"
  },
  {
   "slug": "apartment-french-village-2",
@@ -215,7 +228,8 @@ window.PROJECTS = [
    "img/p14-2.webp",
    "img/p14-3.webp",
    "img/p14-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-14.webp"
  },
  {
   "slug": "villa-ground-floor-prime-village",
@@ -229,7 +243,8 @@ window.PROJECTS = [
    "img/p15-1.webp",
    "img/p15-2.webp",
    "img/p15-3.webp"
-  ]
+  ],
+  "sketch": "img/sk-15.webp"
  },
  {
   "slug": "two-bedrooms-french-village-2",
@@ -243,7 +258,8 @@ window.PROJECTS = [
    "img/p16-1.webp",
    "img/p16-3.webp",
    "img/p16-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-16.webp"
  },
  {
   "slug": "kids-bedrooms-prime-view-towers",
@@ -258,7 +274,8 @@ window.PROJECTS = [
    "img/p17-2.webp",
    "img/p17-3.webp",
    "img/p17-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-17.webp"
  },
  {
   "slug": "villa-bedrooms-prime-village",
@@ -272,6 +289,7 @@ window.PROJECTS = [
    "img/p18-1.webp",
    "img/p18-2.webp",
    "img/p18-4.webp"
-  ]
+  ],
+  "sketch": "img/sk-18.webp"
  }
 ];

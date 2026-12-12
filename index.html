@@ -33,17 +33,25 @@
     <div class="hero-rule" aria-hidden="true"></div>
   </section>
 
+  <section class="feat" id="featured" aria-labelledby="featTitle">
+    <h2 class="sr" id="featTitle">Featured projects</h2>
+    <div class="feat-stick">
+      <div id="featFigs"></div>
+      <div class="feat-count" id="featCount" aria-hidden="true"></div>
+    </div>
+  </section>
+
   <section class="work" id="work" aria-labelledby="workTitle">
     <div class="work-head">
-      <h2 id="workTitle">Selected work</h2>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="on" data-f="all" aria-pressed="true">All</button>
-        <button data-f="Residential" aria-pressed="false">Residential</button>
-        <button data-f="Commercial" aria-pressed="false">Commercial &amp; public</button>
+      <h2 id="workTitle">All projects</h2>
+      <p class="work-hint">Scroll to walk through the gallery</p>
+    </div>
+    <div class="walk" id="walk">
+      <div class="walk-stick">
+        <div class="track" id="track"></div>
+        <div class="walk-bar" aria-hidden="true"><i id="walkBar"></i></div>
       </div>
     </div>
-    <ol class="index" id="index"></ol>
-    <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
   </section>
 
   <section class="about" id="about" aria-labelledby="aboutTitle">
