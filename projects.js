@@ -117,5 +117,33 @@ window.PROJECTS = [
     "img/h4-3.webp",
     "img/h4-5.webp"
   ]
+},
+{
+  "slug": "jewellery-shop-zakho",
+  "title": "Jewellery Shop",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Commercial",
+  "year": "2025",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A small jewellery shop in Zakho, where every wall works as a display. The space needed to feel precious and warm while keeping the pieces at the centre of attention.\n\nDeep red velvet niches line the walls, each lit from above by slim spotlights, so the jewellery glows against the colour. Dark fluted panels with fine brass edges frame the niches, and glass-topped counters run along the room in an L shape.\n\nWhite marble on the floor and walls keeps the room bright and calm around the red. Above it all hangs a sculptural chandelier of golden leaves, and red velvet armchairs invite customers to sit while they choose.",
+  "images": [
+    "img/j5-1.webp",
+    "img/j5-2.webp",
+    "img/j5-3.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/j5-drawings.webp",
+      "caption": "Plan and wall elevations"
+    }
+  ],
+  "hero": [
+    "img/j5-1.webp",
+    "img/j5-2.webp",
+    "img/j5-3.webp"
+  ]
 }
 ];
