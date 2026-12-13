@@ -17,7 +17,7 @@ window.PROJECTS = [
     "img/p02-3.webp",
     "img/p02-4.webp"
   ],
-  "drawings": [{"src": "img/p02-plan.webp", "caption": "Site plan"}],
+  "drawings": [{"src": "img/p02-plan.webp?v=2", "caption": "Site plan"}],
   "hero": ["img/p02-1.webp", "img/p02-3.webp", "img/p02-4.webp", "img/p02-2.webp"]
 },
 {
