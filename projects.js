@@ -1,343 +1,343 @@
 window.PROJECTS = [
-  {
-    "slug": "library-caf-outdoor-seating",
-    "title": "Library Café Outdoor Seating",
-    "location": "Mersin, Türkiye",
-    "country": "Türkiye",
-    "type": "Landscape",
-    "year": "2025",
-    "status": "Concept proposal",
-    "capacity": "140 seats",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A library café in Mersin wanted its garden to feel like an extension of the reading room: calm, shaded and easy to settle into. The proposal seats 140 guests without lining them up in rows.\n\nThe plan is drawn in curves. Paths, planters and benches flow into one another, so every table sits along one connected line. Soft light strips trace the edges of the paths and lead guests through the garden after dark.\n\nPalms, slender cypresses and flowering trees give shade and screen the surrounding towers. Timber lounge furniture with pale linen cushions rests on light concrete and gravel, beneath a sculptural slatted canopy that anchors the space.",
-    "images": [
-      "img/p02-1.webp",
-      "img/p02-2.webp",
-      "img/p02-3.webp",
-      "img/p02-4.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/p02-plan.webp?v=2",
-        "caption": "Site plan"
-      }
-    ],
-    "hero": [
-      "img/p02-1.webp",
-      "img/p02-3.webp",
-      "img/p02-4.webp",
-      "img/p02-2.webp"
-    ]
-  },
-  {
-    "slug": "verda-padel-club-reception",
-    "title": "Verda Padel Club Reception",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Hospitality",
-    "year": "2025",
-    "status": "Concept proposal",
-    "area": "60 m² reception",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "Verda was planned as the first padel club in Zakho, so its reception had to introduce a new sport to the city. The space is where players check in, wait for their court and meet before and after a game.\n\nAt its centre stands a glass planter with a rounded frame, bringing living trees indoors and splitting the room into a lounge and an arrival zone. Around it, olive green armchairs, a curved reception counter and a display wall of rackets set a calm, sporty mood.\n\nThe palette stays close to the court outside: deep greens, soft stone and dark timber floors, under a slatted wooden ceiling with linear lights. The club's logo sits on a sculpted wall, framed by curved green panels.",
-    "images": [
-      "img/p05-1.webp",
-      "img/p05-2.webp",
-      "img/p05-3.webp",
-      "img/p05-4.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/p05-plan.webp",
-        "caption": "Ground floor plan"
-      },
-      {
-        "src": "img/p05-details.webp",
-        "caption": "Wall details"
-      }
-    ],
-    "hero": [
-      "img/p05-1.webp",
-      "img/p05-3.webp",
-      "img/p05-4.webp",
-      "img/p05-2.webp"
-    ]
-  },
-  {
-    "slug": "best-bazar-supermarket",
-    "title": "Best Bazar Supermarket",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Commercial",
-    "year": "2024",
-    "status": "Built",
-    "area": "720 m² (48 × 15 m)",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "Best Bazar is a supermarket in the New Zakho Complex, a new residential district in Zakho. It is one long, single-storey hall set along the street, with parking and a wide paved walk in front.\n\nThe façade is red brick under a dark tiled gable roof, trimmed with a light stone cornice. Tall arched windows with stone surrounds and keystones set an even rhythm along the walls, and at the gable end three arches rise to meet the roof line.\n\nThe entrances are framed by stepped stone portals that break the brick front and mark the doors from far down the street. Through the glass, the shelves stay in view, so the building reads as both a classic market hall and an open, everyday shop. The supermarket was built and is open in the complex today.",
-    "images": [
-      "img/bb-3.webp",
-      "img/bb-1.webp",
-      "img/bb-2.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/bb-elevation.webp",
-        "caption": "Side elevation"
-      }
-    ],
-    "hero": [
-      "img/bb-3.webp",
-      "img/bb-1.webp",
-      "img/bb-2.webp"
-    ]
-  },
-  {
-    "slug": "ankawa-house",
-    "title": "Ankawa House",
-    "location": "Erbil, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "year": "2026",
-    "status": "Built",
-    "area": "220 m² built area",
-    "role": "Exterior and interior visualization, site visits",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A private house in Ankawa, Erbil, with 220 m² of built area. We produced the exterior and interior visualizations, then followed the house on site with visits while it was being built.\n\nThe street front is made of two framed volumes in grey stone, split by a tall timber panel above the entrance. Full-height glazing with slim black frames, a small glass balcony and a fence of dark horizontal slats keep the façade calm and open.\n\nInside, the living area rises through a double-height space. A marbled feature wall, a crystal chandelier and dark timber panels set a warm, rich mood, with the dining area and a cold kitchen with a bar and lit display shelves opening off it. The master bedroom pairs a backlit stone-textured wall with soft fabrics, and the bathrooms continue the palette in grey marble and walnut.",
-    "images": [
-      "img/h4-1.webp",
-      "img/h4-2.webp",
-      "img/h4-3.webp",
-      "img/h4-4.webp",
-      "img/h4-5.webp",
-      "img/h4-6.webp",
-      "img/h4-7.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/h4-plans.webp?v=2",
-        "caption": "Floor plans"
-      }
-    ],
-    "hero": [
-      "img/h4-1.webp",
-      "img/h4-2.webp",
-      "img/h4-3.webp",
-      "img/h4-5.webp"
-    ]
-  },
-  {
-    "slug": "jewellery-shop-zakho",
-    "title": "Jewellery Shop",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Commercial",
-    "year": "2025",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A small jewellery shop in Zakho, where every wall works as a display. The space needed to feel precious and warm while keeping the pieces at the centre of attention.\n\nDeep red velvet niches line the walls, each lit from above by slim spotlights, so the jewellery glows against the colour. Dark fluted panels with fine brass edges frame the niches, and glass-topped counters run along the room in an L shape.\n\nWhite marble on the floor and walls keeps the room bright and calm around the red. Above it all hangs a sculptural chandelier of golden leaves, and red velvet armchairs invite customers to sit while they choose.",
-    "images": [
-      "img/j5-1.webp",
-      "img/j5-2.webp",
-      "img/j5-3.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/j5-drawings.webp",
-        "caption": "Plan and wall elevations"
-      }
-    ],
-    "hero": [
-      "img/j5-1.webp",
-      "img/j5-2.webp",
-      "img/j5-3.webp"
-    ]
-  },
-  {
-    "slug": "coffee-shop-zakho",
-    "title": "Coffee Shop",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Hospitality",
-    "year": "2025",
-    "status": "Concept proposal",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A long coffee shop in the New Zakho Complex in Zakho, planned as a series of seating areas along one open room, from soft lounge corners to dining tables and a long shared table for work and meetings.\n\nThe mood is warm and industrial. Dark grid ceilings and concrete-textured columns sit against exposed brick arches, walnut wall panels and timber floors, while clusters of glass pendants hang low over the tables.\n\nColour comes from the furniture: tan leather armchairs, bold red lounge seats and pale bouclé sofas. Long planters with greenery split the room into calmer zones, and soft wall lights keep the space intimate in the evening.",
-    "images": [
-      "img/c6-1.webp",
-      "img/c6-2.webp",
-      "img/c6-3.webp",
-      "img/c6-4.webp"
-    ],
-    "hero": [
-      "img/c6-1.webp",
-      "img/c6-2.webp",
-      "img/c6-3.webp"
-    ]
-  },
-  {
-    "slug": "boys-bedroom-zakho",
-    "title": "Boy's Bedroom",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "year": "2024",
-    "status": "Built",
-    "role": "Interior design and 3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A bedroom for a young boy in a private villa in the New Zakho Complex, Zakho. The room had to work for sleep, study and play, and still feel calm enough to grow up in.\n\nThe bed wall is built from panels: soft dusty blue on one side, and stone-textured strips separated by dark reveals on the other. A low, rounded bed in caramel upholstery sits on a round rug, with a playful mirror and wooden toys around it.\n\nOpposite, one built-in wall holds everything else. A floating fluted desk in blue runs beneath the screen, with lit open shelves and rounded niches for books and keepsakes, and timber cabinets above. The palette of blue, sand and warm wood keeps the room light and easy to live in.",
-    "images": [
-      "img/b7-1.webp",
-      "img/b7-2.webp",
-      "img/b7-3.webp",
-      "img/b7-4.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/b7-details.webp",
-        "caption": "Wall details"
-      }
-    ],
-    "hero": [
-      "img/b7-1.webp",
-      "img/b7-2.webp",
-      "img/b7-3.webp"
-    ]
-  },
-  {
-    "slug": "master-bedroom-zakho",
-    "title": "Master Bedroom",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "year": "2024",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A master bedroom and its own bathroom in a private villa in the New Zakho Complex, Zakho, the same villa as our boy's bedroom, designed in a Bohemian style. The aim was a suite that feels relaxed, natural and collected over time rather than bought in one piece.\n\nBehind the bed, three arched niches in sage plaster are framed in timber, each holding a woven rattan pendant or a macramé hanging. Exposed timber beams cross the ceiling, and warm wood panelling runs along the lower walls. Opposite, a sculpted green relief wall fans out like a sunburst around a rattan mirror, with a sage velvet bed, a peacock chair, woven baskets and a patterned rug on herringbone floors.\n\nThe bathroom carries the same mood in soft, cloudy plaster in warm sand tones. A rough stone vanity on a floating timber unit holds a carved stone basin under a round rope mirror, beside a narrow strip of green plaster. Frameless glass keeps the walk-in shower and free-standing bath open, with brass taps, a macramé hanging and white marble floors finishing the palette.",
-    "images": [
-      "img/m8-1.webp",
-      "img/m8-2.webp",
-      "img/m8-3.webp",
-      "img/m8-4.webp",
-      "img/w9-1.webp",
-      "img/w9-2.webp",
-      "img/w9-3.webp"
-    ],
-    "hero": [
-      "img/m8-1.webp",
-      "img/m8-2.webp",
-      "img/m8-4.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/w9-drawings.webp",
-        "caption": "Bathroom plan and wall details"
-      }
-    ]
-  },
-  {
-    "slug": "prime-view-master-suite",
-    "title": "Master Bedroom",
-    "location": "Duhok, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "year": "2025",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A master bedroom with its own bathroom in an apartment at Prime View, a development of two residential towers in Duhok. The brief was a suite that feels rich and warm, with one strong colour carried through both rooms.\n\nIn the bedroom, deep red velvet panels framed in thin brass lines rise behind the bed, set between curved walls of soft marbled plaster. A recessed ceiling with a glowing cove, black-shaded brass lamps and patterned ottomans on herringbone floors complete the space, with a textured red wall framing the screen opposite.\n\nThe bathroom continues the same red in fluted wall panels and an arched plaster niche over the vanity, flanked by lit black shelving with brass trim. White marble walls and floors, matte black fittings and a walk-in glass shower keep it crisp and balanced.",
-    "images": [
-      "img/p10-1.webp",
-      "img/p10-2.webp",
-      "img/p10-3.webp",
-      "img/p10-4.webp",
-      "img/p10-5.webp"
-    ],
-    "hero": [
-      "img/p10-2.webp",
-      "img/p10-1.webp",
-      "img/p10-4.webp"
-    ]
-  },
-  {
-    "slug": "physical-rehabilitation-mosul",
-    "title": "Physical Rehabilitation Centre",
-    "location": "Mosul, Iraq",
-    "country": "Iraq",
-    "type": "Healthcare",
-    "year": "2025",
-    "status": "Concept proposal",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A physical rehabilitation centre in Mosul, proposed as a place where patients feel cared for rather than treated. The aim was to take the clinical edge off a medical space while keeping it clean and practical.\n\nAt the entrance, a curved reception desk in fluted green with a pale timber top sits under a rounded wooden ceiling, lit by a soft cove and leaf-like pendants. Timber and sculpted white wall panels line the waiting area, with deep armchairs and plants.\n\nThe treatment room keeps the same warm language. Padded therapy beds on rounded timber bases sit in a row, each separated by long linen curtains for privacy, under track lights and light oak floors.",
-    "images": [
-      "img/r11-1.webp",
-      "img/r11-2.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/r11-plans.webp",
-        "caption": "Floor plans"
-      }
-    ],
-    "hero": [
-      "img/r11-1.webp",
-      "img/r11-2.webp"
-    ]
-  },
-  {
-    "slug": "villa-kitchen-dining-zakho",
-    "title": "Villa Kitchen and Dining",
-    "location": "Zakho, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "year": "2025",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "The kitchen and dining area of a private villa in Zakho, planned as one bright, connected space for family meals and everyday cooking.\n\nThe room is dressed in a classic language: white walls with carved panel mouldings, a deep cornice and ceiling roses, and tall French windows that open onto the garden. Warm oak cabinetry and tall walnut columns break the white and add depth.\n\nA long island with a fluted front and marble top faces the windows, lined with dark velvet bar stools on slim brass legs. Beside it, an oval walnut dining table on a fluted base is set with green velvet chairs, under sculptural glass and brass chandeliers.",
-    "images": [
-      "img/k12-1.webp",
-      "img/k12-2.webp",
-      "img/k12-3.webp"
-    ],
-    "drawings": [
-      {
-        "src": "img/k12-plan.webp",
-        "caption": "Plan and elevations"
-      }
-    ],
-    "hero": [
-      "img/k12-3.webp",
-      "img/k12-2.webp",
-      "img/k12-1.webp"
-    ]
-  },
-  {
-    "slug": "french-village-master-bedroom",
-    "title": "Master Bedroom",
-    "location": "Duhok, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "year": "2024",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A master bedroom in French Village 2, one of the residential complexes of Duhok. The brief asked for a quiet, hotel-like room with a dressing area, in deep, muted tones.\n\nThe bed wall pairs soft grey plaster with tall walnut panels, framing a slate-blue velvet bed and bronze side tables with black-shaded lamps. A cascade of crystal strands hangs from the ceiling, and full-height sheer curtains soften the windows on both sides.\n\nOpposite, a walnut media wall with lit shelves floats above a black marble console. A glass-fronted wardrobe and dressing table sit beside it, with velvet armchairs and brushed brass details tying the dark woods and greys together.",
-    "images": [
-      "img/f13-1.webp",
-      "img/f13-2.webp",
-      "img/f13-3.webp"
-    ],
-    "hero": [
-      "img/f13-1.webp",
-      "img/f13-2.webp",
-      "img/f13-3.webp"
-    ]
-  }
+{
+  "slug": "library-caf-outdoor-seating",
+  "title": "Library Café Outdoor Seating",
+  "location": "Mersin, Türkiye",
+  "country": "Türkiye",
+  "type": "Landscape",
+  "year": "2025",
+  "status": "Concept proposal",
+  "capacity": "140 seats",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A library café in Mersin wanted its garden to feel like an extension of the reading room: calm, shaded and easy to settle into. The proposal seats 140 guests without lining them up in rows.\n\nThe plan is drawn in curves. Paths, planters and benches flow into one another, so every table sits along one connected line. Soft light strips trace the edges of the paths and lead guests through the garden after dark.\n\nPalms, slender cypresses and flowering trees give shade and screen the surrounding towers. Timber lounge furniture with pale linen cushions rests on light concrete and gravel, beneath a sculptural slatted canopy that anchors the space.",
+  "images": [
+    "img/p02-1.webp",
+    "img/p02-2.webp",
+    "img/p02-3.webp",
+    "img/p02-4.webp"
+  ],
+  "drawings": [{"src": "img/p02-plan.webp?v=2", "caption": "Site plan"}],
+  "hero": ["img/p02-1.webp", "img/p02-3.webp", "img/p02-4.webp", "img/p02-2.webp"]
+},
+{
+  "slug": "verda-padel-club-reception",
+  "title": "Verda Padel Club Reception",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Hospitality",
+  "year": "2025",
+  "status": "Concept proposal",
+  "area": "60 m² reception",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "Verda was planned as the first padel club in Zakho, so its reception had to introduce a new sport to the city. The space is where players check in, wait for their court and meet before and after a game.\n\nAt its centre stands a glass planter with a rounded frame, bringing living trees indoors and splitting the room into a lounge and an arrival zone. Around it, olive green armchairs, a curved reception counter and a display wall of rackets set a calm, sporty mood.\n\nThe palette stays close to the court outside: deep greens, soft stone and dark timber floors, under a slatted wooden ceiling with linear lights. The club's logo sits on a sculpted wall, framed by curved green panels.",
+  "images": [
+    "img/p05-1.webp",
+    "img/p05-2.webp",
+    "img/p05-3.webp",
+    "img/p05-4.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/p05-plan.webp",
+      "caption": "Ground floor plan"
+    },
+    {
+      "src": "img/p05-details.webp",
+      "caption": "Wall details"
+    }
+  ],
+  "hero": [
+    "img/p05-1.webp",
+    "img/p05-3.webp",
+    "img/p05-4.webp",
+    "img/p05-2.webp"
+  ]
+},
+{
+  "slug": "best-bazar-supermarket",
+  "title": "Best Bazar Supermarket",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Commercial",
+  "year": "2024",
+  "status": "Built",
+  "area": "720 m² (48 × 15 m)",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "Best Bazar is a supermarket in the New Zakho Complex, a new residential district in Zakho. It is one long, single-storey hall set along the street, with parking and a wide paved walk in front.\n\nThe façade is red brick under a dark tiled gable roof, trimmed with a light stone cornice. Tall arched windows with stone surrounds and keystones set an even rhythm along the walls, and at the gable end three arches rise to meet the roof line.\n\nThe entrances are framed by stepped stone portals that break the brick front and mark the doors from far down the street. Through the glass, the shelves stay in view, so the building reads as both a classic market hall and an open, everyday shop. The supermarket was built and is open in the complex today.",
+  "images": [
+    "img/bb-3.webp",
+    "img/bb-1.webp",
+    "img/bb-2.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/bb-elevation.webp",
+      "caption": "Side elevation"
+    }
+  ],
+  "hero": [
+    "img/bb-3.webp",
+    "img/bb-1.webp",
+    "img/bb-2.webp"
+  ]
+},
+{
+  "slug": "ankawa-house",
+  "title": "Ankawa House",
+  "location": "Erbil, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2026",
+  "status": "Built",
+  "area": "220 m² built area",
+  "role": "Exterior and interior visualization, site visits",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A private house in Ankawa, Erbil, with 220 m² of built area. We produced the exterior and interior visualizations, then followed the house on site with visits while it was being built.\n\nThe street front is made of two framed volumes in grey stone, split by a tall timber panel above the entrance. Full-height glazing with slim black frames, a small glass balcony and a fence of dark horizontal slats keep the façade calm and open.\n\nInside, the living area rises through a double-height space. A marbled feature wall, a crystal chandelier and dark timber panels set a warm, rich mood, with the dining area and a cold kitchen with a bar and lit display shelves opening off it. The master bedroom pairs a backlit stone-textured wall with soft fabrics, and the bathrooms continue the palette in grey marble and walnut.",
+  "images": [
+    "img/h4-1.webp",
+    "img/h4-2.webp",
+    "img/h4-3.webp",
+    "img/h4-4.webp",
+    "img/h4-5.webp",
+    "img/h4-6.webp",
+    "img/h4-7.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/h4-plans.webp?v=2",
+      "caption": "Floor plans"
+    }
+  ],
+  "hero": [
+    "img/h4-1.webp",
+    "img/h4-2.webp",
+    "img/h4-3.webp",
+    "img/h4-5.webp"
+  ]
+},
+{
+  "slug": "jewellery-shop-zakho",
+  "title": "Jewellery Shop",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Commercial",
+  "year": "2025",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A small jewellery shop in Zakho, where every wall works as a display. The space needed to feel precious and warm while keeping the pieces at the centre of attention.\n\nDeep red velvet niches line the walls, each lit from above by slim spotlights, so the jewellery glows against the colour. Dark fluted panels with fine brass edges frame the niches, and glass-topped counters run along the room in an L shape.\n\nWhite marble on the floor and walls keeps the room bright and calm around the red. Above it all hangs a sculptural chandelier of golden leaves, and red velvet armchairs invite customers to sit while they choose.",
+  "images": [
+    "img/j5-1.webp",
+    "img/j5-2.webp",
+    "img/j5-3.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/j5-drawings.webp",
+      "caption": "Plan and wall elevations"
+    }
+  ],
+  "hero": [
+    "img/j5-1.webp",
+    "img/j5-2.webp",
+    "img/j5-3.webp"
+  ]
+},
+{
+  "slug": "coffee-shop-zakho",
+  "title": "Coffee Shop",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Hospitality",
+  "year": "2025",
+  "status": "Concept proposal",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A long coffee shop in the New Zakho Complex in Zakho, planned as a series of seating areas along one open room, from soft lounge corners to dining tables and a long shared table for work and meetings.\n\nThe mood is warm and industrial. Dark grid ceilings and concrete-textured columns sit against exposed brick arches, walnut wall panels and timber floors, while clusters of glass pendants hang low over the tables.\n\nColour comes from the furniture: tan leather armchairs, bold red lounge seats and pale bouclé sofas. Long planters with greenery split the room into calmer zones, and soft wall lights keep the space intimate in the evening.",
+  "images": [
+    "img/c6-1.webp",
+    "img/c6-2.webp",
+    "img/c6-3.webp",
+    "img/c6-4.webp"
+  ],
+  "hero": [
+    "img/c6-1.webp",
+    "img/c6-2.webp",
+    "img/c6-3.webp"
+  ]
+},
+{
+  "slug": "boys-bedroom-zakho",
+  "title": "Boy's Bedroom",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2024",
+  "status": "Built",
+  "role": "Interior design and 3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A bedroom for a young boy in a private villa in the New Zakho Complex, Zakho. The room had to work for sleep, study and play, and still feel calm enough to grow up in.\n\nThe bed wall is built from panels: soft dusty blue on one side, and stone-textured strips separated by dark reveals on the other. A low, rounded bed in caramel upholstery sits on a round rug, with a playful mirror and wooden toys around it.\n\nOpposite, one built-in wall holds everything else. A floating fluted desk in blue runs beneath the screen, with lit open shelves and rounded niches for books and keepsakes, and timber cabinets above. The palette of blue, sand and warm wood keeps the room light and easy to live in.",
+  "images": [
+    "img/b7-1.webp",
+    "img/b7-2.webp",
+    "img/b7-3.webp",
+    "img/b7-4.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/b7-details.webp",
+      "caption": "Wall details"
+    }
+  ],
+  "hero": [
+    "img/b7-1.webp",
+    "img/b7-2.webp",
+    "img/b7-3.webp"
+  ]
+},
+{
+  "slug": "master-bedroom-zakho",
+  "title": "Master Bedroom",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2024",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A master bedroom in a private villa in the New Zakho Complex, Zakho, the same villa as our boy's bedroom, designed in a Bohemian style. The aim was a room that feels relaxed, natural and collected over time rather than bought in one piece.\n\nBehind the bed, three arched niches in sage plaster are framed in timber, each holding a woven rattan pendant or a macramé hanging. Exposed timber beams cross the ceiling, and warm wood panelling runs along the lower walls.\n\nOpposite, a sculpted green relief wall fans out like a sunburst around a rattan mirror, beside timber cladding and a low media unit. A sage velvet bed with berry cushions, a peacock chair, woven baskets and a patterned rug on herringbone floors complete the layered, earthy palette.",
+  "images": [
+    "img/m8-1.webp",
+    "img/m8-2.webp",
+    "img/m8-3.webp",
+    "img/m8-4.webp"
+  ],
+  "hero": [
+    "img/m8-1.webp",
+    "img/m8-2.webp",
+    "img/m8-4.webp"
+  ]
+},
+{
+  "slug": "bathroom-zakho",
+  "title": "Bathroom",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2024",
+  "status": "Built",
+  "area": "8.7 m²",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A compact bathroom in Zakho, about three metres by three, with room for a free-standing bath, a walk-in shower and a wall-hung WC. The goal was a space that feels like a quiet spa rather than a small room.\n\nEvery wall is finished in soft, cloudy decorative plaster in warm sand tones. A rough stone vanity on a floating timber drawer unit holds a carved stone basin, with a round rope mirror above and a narrow strip of green plaster beside it for contrast.\n\nFrameless glass keeps the shower and bath open to the room. Brushed brass taps, a woven macramé hanging, a stone planter and white marble floors with fine gold veins finish the calm, natural palette, while a recessed ceiling with a light strip softens the space.",
+  "images": [
+    "img/w9-1.webp",
+    "img/w9-2.webp",
+    "img/w9-3.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/w9-drawings.webp",
+      "caption": "Plan and wall details"
+    }
+  ],
+  "hero": [
+    "img/w9-1.webp",
+    "img/w9-2.webp",
+    "img/w9-3.webp"
+  ]
+},
+{
+  "slug": "prime-view-master-suite",
+  "title": "Master Bedroom",
+  "location": "Duhok, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2025",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A master bedroom with its own bathroom in an apartment at Prime View, a development of two residential towers in Duhok. The brief was a suite that feels rich and warm, with one strong colour carried through both rooms.\n\nIn the bedroom, deep red velvet panels framed in thin brass lines rise behind the bed, set between curved walls of soft marbled plaster. A recessed ceiling with a glowing cove, black-shaded brass lamps and patterned ottomans on herringbone floors complete the space, with a textured red wall framing the screen opposite.\n\nThe bathroom continues the same red in fluted wall panels and an arched plaster niche over the vanity, flanked by lit black shelving with brass trim. White marble walls and floors, matte black fittings and a walk-in glass shower keep it crisp and balanced.",
+  "images": [
+    "img/p10-1.webp",
+    "img/p10-2.webp",
+    "img/p10-3.webp",
+    "img/p10-4.webp",
+    "img/p10-5.webp"
+  ],
+  "hero": [
+    "img/p10-2.webp",
+    "img/p10-1.webp",
+    "img/p10-4.webp"
+  ]
+},
+{
+  "slug": "physical-rehabilitation-mosul",
+  "title": "Physical Rehabilitation Centre",
+  "location": "Mosul, Iraq",
+  "country": "Iraq",
+  "type": "Healthcare",
+  "year": "2025",
+  "status": "Concept proposal",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A physical rehabilitation centre in Mosul, proposed as a place where patients feel cared for rather than treated. The aim was to take the clinical edge off a medical space while keeping it clean and practical.\n\nAt the entrance, a curved reception desk in fluted green with a pale timber top sits under a rounded wooden ceiling, lit by a soft cove and leaf-like pendants. Timber and sculpted white wall panels line the waiting area, with deep armchairs and plants.\n\nThe treatment room keeps the same warm language. Padded therapy beds on rounded timber bases sit in a row, each separated by long linen curtains for privacy, under track lights and light oak floors.",
+  "images": [
+    "img/r11-1.webp",
+    "img/r11-2.webp"
+  ],
+  "drawings": [{"src": "img/r11-plans.webp", "caption": "Floor plans"}],
+  "hero": [
+    "img/r11-1.webp",
+    "img/r11-2.webp"
+  ]
+},
+{
+  "slug": "villa-kitchen-dining-zakho",
+  "title": "Villa Kitchen and Dining",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2025",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "The kitchen and dining area of a private villa in Zakho, planned as one bright, connected space for family meals and everyday cooking.\n\nThe room is dressed in a classic language: white walls with carved panel mouldings, a deep cornice and ceiling roses, and tall French windows that open onto the garden. Warm oak cabinetry and tall walnut columns break the white and add depth.\n\nA long island with a fluted front and marble top faces the windows, lined with dark velvet bar stools on slim brass legs. Beside it, an oval walnut dining table on a fluted base is set with green velvet chairs, under sculptural glass and brass chandeliers.",
+  "images": [
+    "img/k12-1.webp",
+    "img/k12-2.webp",
+    "img/k12-3.webp"
+  ],
+  "drawings": [{"src": "img/k12-plan.webp", "caption": "Plan and elevations"}],
+  "hero": [
+    "img/k12-3.webp",
+    "img/k12-2.webp",
+    "img/k12-1.webp"
+  ]
+},
+{
+  "slug": "french-village-master-bedroom",
+  "title": "Master Bedroom",
+  "location": "Duhok, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2024",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A master bedroom in French Village 2, one of the residential complexes of Duhok. The brief asked for a quiet, hotel-like room with a dressing area, in deep, muted tones.\n\nThe bed wall pairs soft grey plaster with tall walnut panels, framing a slate-blue velvet bed and bronze side tables with black-shaded lamps. A cascade of crystal strands hangs from the ceiling, and full-height sheer curtains soften the windows on both sides.\n\nOpposite, a walnut media wall with lit shelves floats above a black marble console. A glass-fronted wardrobe and dressing table sit beside it, with velvet armchairs and brushed brass details tying the dark woods and greys together.",
+  "images": [
+    "img/f13-1.webp",
+    "img/f13-2.webp",
+    "img/f13-3.webp"
+  ],
+  "hero": [
+    "img/f13-1.webp",
+    "img/f13-2.webp",
+    "img/f13-3.webp"
+  ]
+}
 ];
