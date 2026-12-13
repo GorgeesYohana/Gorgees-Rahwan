@@ -273,5 +273,25 @@ window.PROJECTS = [
     "img/p10-1.webp",
     "img/p10-4.webp"
   ]
+},
+{
+  "slug": "physical-rehabilitation-mosul",
+  "title": "Physical Rehabilitation Centre",
+  "location": "Mosul, Iraq",
+  "country": "Iraq",
+  "type": "Healthcare",
+  "year": "2025",
+  "status": "Concept proposal",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A physical rehabilitation centre in Mosul, proposed as a place where patients feel cared for rather than treated. The aim was to take the clinical edge off a medical space while keeping it clean and practical.\n\nAt the entrance, a curved reception desk in fluted green with a pale timber top sits under a rounded wooden ceiling, lit by a soft cove and leaf-like pendants. Timber and sculpted white wall panels line the waiting area, with deep armchairs and plants.\n\nThe treatment room keeps the same warm language. Padded therapy beds on rounded timber bases sit in a row, each separated by long linen curtains for privacy, under track lights and light oak floors.",
+  "images": [
+    "img/r11-1.webp",
+    "img/r11-2.webp"
+  ],
+  "hero": [
+    "img/r11-1.webp",
+    "img/r11-2.webp"
+  ]
 }
 ];
