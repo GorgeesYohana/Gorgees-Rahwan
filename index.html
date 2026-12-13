@@ -10,10 +10,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2A2A2A">
 <link rel="preload" as="image" href="img/p02-1.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=22">
+<script>try{if(!sessionStorage.avahiIntro&&!/^#project-/.test(location.hash)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("opening","lock");sessionStorage.avahiIntro=1}}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
+<div class="intro-mark" aria-hidden="true"><svg viewBox="-18 0 136 134"><path d="M0 122 V50 A50 50 0 0 1 100 50 V122 Z M32 122 H68 V69.24 A18 18 0 0 0 32 69.24 Z"/><rect x="-18" y="128" width="136" height="6"/></svg></div>
 
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="Avahî Studio, home"><img src="logo/avahi-logo-web-header-dark.svg" alt="Avahî Studio" width="290" height="48"></a>
@@ -51,6 +53,14 @@
     <p class="intro-text" id="introText">Avahî means building in Kurmanji. We design interiors, exteriors and landscapes, and every render is drawn by an architect who has supervised buildings going up on site.</p>
   </section>
 
+  <section class="name" id="name" aria-hidden="true">
+    <div class="name-stick">
+      <img class="name-bg" id="nameBg" src="img/j5-1.webp" alt="" loading="lazy">
+      <p class="name-word" id="nameWord">AVAHÎ</p>
+      <p class="name-sub" id="nameSub">Architecture and visualization</p>
+    </div>
+  </section>
+
   <section class="work" id="work" aria-labelledby="workTitle">
     <div class="sec-head">
       <h2 id="workTitle">Selected projects</h2>
@@ -75,7 +85,6 @@
       <li data-img="img/p02-plan.webp"><h3>Interior and architectural design</h3><p>Layouts, materials, lighting and joinery details, drawn in AutoCAD and ready for site.</p></li>
       <li data-img="img/portrait.webp"><h3>Site supervision</h3><p>Construction follow-up on towers, villas and city developments in Erbil and Duhok.</p></li>
     </ul>
-    <div class="serv-peek" id="servPeek" aria-hidden="true"><img alt=""></div>
   </section>
 
   <section class="numbers" aria-label="In numbers">
@@ -96,7 +105,7 @@
   </section>
 
   <section class="about" id="about" aria-labelledby="aboutTitle">
-    <img class="portrait" src="img/portrait.webp" alt="Gorgees Yohana, founder of Avahî Studio, on a construction site in a hard hat and safety vest" width="374" height="663" loading="lazy">
+    <img class="portrait arch-shape" src="img/portrait.webp" alt="Gorgees Yohana, founder of Avahî Studio, on a construction site in a hard hat and safety vest" width="374" height="663" loading="lazy">
     <div class="about-body">
       <h2 id="aboutTitle">The founder</h2>
       <p class="who">Gorgees Yohana, architect and site engineer</p>
@@ -141,7 +150,7 @@
   <a href="#top">Back to top</a>
 </footer>
 
-<script src="projects.js?v=21"></script>
-<script src="app.js?v=21"></script>
+<script src="projects.js?v=22"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

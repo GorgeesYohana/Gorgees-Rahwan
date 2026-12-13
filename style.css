@@ -13,6 +13,7 @@
   --dline: #3D3C3A;
   --pad: clamp(20px, 5vw, 72px);
   --ease: cubic-bezier(.2, .7, .1, 1);
+  --arch: 999px 999px 0 0; /* the Avahî arch: the one shape used across the site */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -78,6 +79,43 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 @keyframes rise { to { transform: none; } }
 @keyframes fade { to { opacity: 1; } }
 
+/* Opening: the logo arch draws itself, then the hero opens through an arch */
+.intro-mark { display: none; }
+.opening .intro-mark { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; animation: fadeOut .45s ease 1.75s forwards; }
+.intro-mark svg { width: min(26vw, 132px); overflow: visible; }
+.intro-mark path { fill: none; stroke: var(--paper); stroke-width: 2.2; stroke-dasharray: 640; stroke-dashoffset: 640; animation: draw 1.4s var(--ease) .15s forwards; }
+.intro-mark rect { fill: var(--sand); transform-box: fill-box; transform-origin: center; transform: scaleX(0); animation: grow .6s var(--ease) 1.1s forwards; }
+html.lock, html.lock body { overflow: hidden; background: var(--deep); }
+.opening .hero { animation: archOpen 1.7s cubic-bezier(.76, 0, .24, 1) 1.6s both; }
+.opening .bar { opacity: 0; animation: fade .8s 3s forwards; }
+.opening .hero-title .ln > span { animation-delay: 2.7s; }
+.opening .hero-title .ln:nth-child(2) > span { animation-delay: 2.84s; }
+.opening .hero-row { animation-delay: 3.2s; }
+.opening .hero-now { animation-delay: 3.4s; }
+@keyframes archOpen {
+  0% { clip-path: inset(64% 45% 0 45% round 5vw 5vw 0 0); }
+  45% { clip-path: inset(22% 33% 0 33% round 17vw 17vw 0 0); }
+  100% { clip-path: inset(0% 0% 0 0% round 0vw 0vw 0 0); }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes grow { to { transform: scaleX(1); } }
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+/* Name window: the studio name filled with a render, opening into it on scroll */
+.name { position: relative; height: 250svh; background: var(--deep); }
+.name-stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.name-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.name-word { position: relative; font: 600 clamp(84px, 24vw, 420px)/.9 "Space Grotesk", sans-serif; letter-spacing: -.04em; white-space: nowrap; color: transparent; background: url(img/j5-1.webp) center / cover; -webkit-background-clip: text; background-clip: text; animation: pan 18s ease-in-out infinite alternate; will-change: transform; }
+@keyframes pan { from { background-position: 30% 40%; } to { background-position: 70% 60%; } }
+.name-sub { position: absolute; bottom: 10svh; left: 0; right: 0; text-align: center; color: var(--sand); font: 500 14px "Space Grotesk", sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+
+/* Floating arch preview that follows the cursor over project and service lists */
+.floater { position: fixed; left: 0; top: 0; width: clamp(220px, 21vw, 330px); aspect-ratio: 4/5; border-radius: var(--arch); overflow: hidden; pointer-events: none; z-index: 15; opacity: 0; transition: opacity .35s; }
+.floater.on { opacity: 1; }
+.floater img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity .45s, transform .9s var(--ease); }
+.floater img.show { opacity: 1; transform: scale(1); }
+@media (hover: none), (max-width: 760px) { .floater { display: none; } }
+
 /* Intro statement */
 .intro { background: var(--deep); color: #fff; padding: clamp(96px, 16vw, 220px) var(--pad); }
 .intro-text { font-family: "Space Grotesk"; font-size: clamp(28px, 4.2vw, 64px); line-height: 1.12; letter-spacing: -.035em; max-width: 22ch; }
@@ -97,15 +135,15 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .tile:nth-child(4n+2) { grid-column: span 5; margin-top: clamp(60px, 10vw, 160px); }
 .tile:nth-child(4n+3) { grid-column: span 5; margin-top: clamp(60px, 10vw, 160px); }
 .tile:nth-child(4n+4) { grid-column: span 7; }
-.tile .ph { position: relative; overflow: hidden; aspect-ratio: 4/3.2; background: var(--line); clip-path: inset(12% 6% 12% 6%); transition: clip-path 1.3s var(--ease); }
-.tile.seen .ph { clip-path: inset(0); }
-.tile .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 1.6s var(--ease); }
-.tile.seen .ph img { transform: scale(1.02); }
-.tile:hover .ph img, .tile:focus-visible .ph img { transform: scale(1.07); transition-duration: .9s; }
+.tile .ph { position: relative; overflow: hidden; aspect-ratio: 4/3.2; background: var(--line); }
+.arch img { transform: scale(calc(var(--s, 1) * var(--h, 1))); transition: transform .9s var(--ease); will-change: transform; }
+.tile .ph img { width: 100%; height: 100%; object-fit: cover; }
+.tile:hover .ph, .tile:focus-visible .ph { --h: 1.05; }
 .tile .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; }
 .tile h3 { font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -.025em; }
 .tile .meta { color: var(--mute); font-size: 15px; white-space: nowrap; }
-.tile .view { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: var(--sand); color: var(--charcoal); display: grid; place-items: center; font-size: 15px; font-weight: 500; transform: scale(0); transition: transform .5s var(--ease); }
+.tile .view { position: absolute; left: 50%; top: 50%; width: 96px; height: 116px; margin: -58px 0 0 -48px; border-radius: var(--arch); padding-top: 14px; background: var(--sand); color: var(--charcoal); display: grid; place-items: center; font-size: 15px; font-weight: 500; transform: scale(0); transition: transform .5s var(--ease); }
+.tile .view { transform-origin: 50% 100%; }
 .tile:hover .view, .tile:focus-visible .view { transform: scale(1); }
 .feat-grid.solo .tile { grid-column: 1 / -1; margin-top: 0; }
 .feat-grid.solo .tile .ph { aspect-ratio: 16/8; }
@@ -118,7 +156,8 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .all-list a:hover { padding-left: 18px; color: var(--mute); }
 .all-list strong { font-family: "Space Grotesk"; font-weight: 400; font-size: clamp(19px, 1.8vw, 26px); letter-spacing: -.02em; }
 .all-list span { color: var(--mute); font-size: 15px; }
-.all-list img { width: 80px; aspect-ratio: 4/3; object-fit: cover; justify-self: end; }
+.all-list img { width: 64px; aspect-ratio: 4/5; object-fit: cover; justify-self: end; border-radius: var(--arch); }
+@media (hover: hover) and (min-width: 761px) { .all-list img { visibility: hidden; } }
 
 /* Services */
 .services { position: relative; background: var(--deep); color: #fff; padding: clamp(80px, 10vw, 140px) var(--pad); }
@@ -128,9 +167,6 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .serv-list h3 { font-size: clamp(26px, 3.6vw, 54px); letter-spacing: -.035em; transition: color .3s, transform .5s var(--ease); }
 .serv-list p { color: var(--soft); max-width: 40ch; }
 .serv-list li:hover h3 { color: var(--sand); transform: translateX(14px); }
-.serv-peek { position: absolute; left: 0; top: 0; width: 280px; aspect-ratio: 4/5; pointer-events: none; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.8); transition: opacity .35s, transform .5s var(--ease); z-index: 2; }
-.serv-peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.serv-peek img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Numbers */
 .numbers { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--deep); color: #fff; padding: 0 var(--pad) clamp(80px, 10vw, 140px); gap: 24px; }
@@ -148,7 +184,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); padding: clamp(72px, 10vw, 140px) var(--pad); border-top: 1px solid var(--line); }
-.portrait { width: 100%; max-width: 380px; aspect-ratio: 3/4; object-fit: cover; object-position: center 15%; }
+.portrait { border-radius: var(--arch); width: 100%; max-width: 380px; aspect-ratio: 3/4; object-fit: cover; object-position: center 15%; }
 .about-body { max-width: 68ch; }
 .about h2 { font-size: clamp(36px, 5vw, 76px); letter-spacing: -.04em; }
 .about .who { margin-top: 10px; color: var(--mute); }
@@ -173,8 +209,9 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 /* Project page */
 .project { min-height: 100svh; background: var(--paper); }
 .p-hero { position: relative; height: 86svh; min-height: 420px; overflow: hidden; background: var(--deep); }
-.p-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; animation: settle 1.6s var(--ease) both; }
-@keyframes settle { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
+.p-hero { animation: archOpen 1.5s cubic-bezier(.76, 0, .24, 1) both; }
+.p-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; animation: settle 1.8s var(--ease) both; }
+@keyframes settle { from { transform: scale(1.18); } to { transform: none; } }
 .p-head { padding: clamp(40px, 6vw, 88px) var(--pad) clamp(40px, 6vw, 80px); }
 .p-back { display: inline-block; margin-bottom: 28px; font-size: 15px; color: var(--mute); text-decoration: none; }
 .p-back:hover { color: var(--ink); }
@@ -187,8 +224,8 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .desc p:first-child { font-family: "Space Grotesk"; font-size: clamp(21px, 2vw, 28px); line-height: 1.35; letter-spacing: -.015em; color: var(--ink); }
 .gallery { display: grid; gap: clamp(12px, 1.6vw, 24px); padding: 0 var(--pad) clamp(48px, 7vw, 100px); }
 .gallery button { overflow: hidden; background: var(--line); cursor: zoom-in; }
-.gallery img { width: 100%; height: auto; max-height: 92svh; object-fit: cover; transition: transform .8s var(--ease); }
-.gallery button:hover img { transform: scale(1.02); }
+.gallery img { width: 100%; height: auto; max-height: 92svh; object-fit: cover; }
+.gallery button:hover { --h: 1.03; }
 .p-plan { margin: 0 var(--pad) clamp(56px, 8vw, 120px); border-top: 1px solid var(--charcoal); padding-top: 20px; }
 .p-plan img { width: auto; max-width: min(100%, 1100px); max-height: 150svh; margin: clamp(24px, 4vw, 56px) auto 0; mix-blend-mode: multiply; }
 .p-plan figcaption { color: var(--mute); font-size: 15px; grid-row: 1; }
@@ -227,7 +264,6 @@ body.in-project .bar { background: rgba(34, 34, 33, .92); }
   .all-list span { display: none; }
   .all-list img { grid-row: 1; grid-column: 2; width: 72px; }
   .serv-list li { grid-template-columns: 1fr; gap: 10px; }
-  .serv-peek { display: none; }
   .why-grid, .numbers { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .portrait { max-width: 260px; }
@@ -239,6 +275,7 @@ body.in-project .bar { background: rgba(34, 34, 33, .92); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
-  .tile .ph { clip-path: none; }
+  .tile .ph, .gallery button { clip-path: none !important; }
+  .name { height: auto; } .name-stick { position: static; height: 70svh; }
   .intro-text .w { opacity: 1; }
 }

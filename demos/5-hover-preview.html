@@ -19,7 +19,7 @@ ul li a:hover{color:var(--charcoal);padding-left:18px}
 <main><p>A clean list of project names. Move your mouse over a name and its render follows the cursor, sliding softly between projects. On phones the list stays simple.</p><ul id="list"></ul></main>
 <div class="float" id="fl"></div>
 <script>
-const P=[["m8-2","Master Bedroom","Zakho","2024"],["bb-3","Best Bazar Supermarket","Zakho","2024"],["h4-1","Ankawa House","Erbil","2026"],["c6-1","Coffee Shop","Zakho","2025"],["r11-1","Physical Rehabilitation Centre","Mosul","2025"],["p02-1","Library Café Outdoor Seating","Mersin","2025"],["k12-1","Villa Kitchen and Dining","Zakho","2025"]];
+const P=[["m8-2","Master Bedroom","Zakho","2024"],["bb-3","Best Bazar Supermarket","Zakho","2024"],["h4-ext","Ankawa House","Erbil","2026"],["c6-1","Coffee Shop","Zakho","2025"],["r11-1","Physical Rehabilitation Centre","Mosul","2025"],["p02-1","Library Café Outdoor Seating","Mersin","2025"],["k12-1","Villa Kitchen and Dining","Zakho","2025"]];
 const list=document.getElementById("list"),fl=document.getElementById("fl");
 list.innerHTML=P.map((p,i)=>`<li><a href="#" data-i="${i}"><h3>${p[1]}</h3><span>${p[2]}</span><span>${p[3]}</span></a></li>`).join("");
 fl.innerHTML=P.map(p=>`<img src="../img/${p[0]}.webp" alt="">`).join("");

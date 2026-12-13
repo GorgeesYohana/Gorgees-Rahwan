@@ -22,7 +22,7 @@
 <section class="pin" id="pin"><div class="stick"><div class="count" id="count">01 / 06</div><div class="row" id="row"></div><div class="bar"><i id="bar"></i></div></div></section>
 <section class="outro"><h2>See all 13 projects</h2></section>
 <script>
-const P=[["bb-3","Best Bazar Supermarket","Zakho, Iraq"],["h4-1","Ankawa House","Erbil, Iraq"],["p02-1","Library Café Outdoor Seating","Mersin, Türkiye"],["j5-1","Jewellery Shop","Zakho, Iraq"],["p10-2","Master Bedroom","Duhok, Iraq"],["k12-1","Villa Kitchen and Dining","Zakho, Iraq"]];
+const P=[["bb-3","Best Bazar Supermarket","Zakho, Iraq"],["h4-ext","Ankawa House","Erbil, Iraq"],["p02-1","Library Café Outdoor Seating","Mersin, Türkiye"],["j5-1","Jewellery Shop","Zakho, Iraq"],["p10-2","Master Bedroom","Duhok, Iraq"],["k12-1","Villa Kitchen and Dining","Zakho, Iraq"]];
 const row=document.getElementById("row"),pin=document.getElementById("pin"),bar=document.getElementById("bar"),count=document.getElementById("count");
 row.innerHTML=P.map(p=>`<a class="card" href="#"><div class="ph"><img src="../img/${p[0]}.webp" alt="${p[1]}" loading="lazy"></div><h3>${p[1]}</h3><span>${p[2]}</span></a>`).join("");
 const imgs=[...row.querySelectorAll("img")];

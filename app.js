@@ -131,7 +131,7 @@
   $("#featGrid").classList.toggle("solo", feat.length === 1);
   $("#featGrid").innerHTML = feat.map(p => `
     <a class="tile" href="#project-${p.slug}">
-      <div class="ph"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy"><span class="view" aria-hidden="true">View</span></div>
+      <div class="ph arch"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy"><span class="view" aria-hidden="true">View</span></div>
       <div class="cap"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.location)}, ${esc(p.type)}</span></div>
     </a>`).join("");
   $("#allList").innerHTML = P.map(p => `<li><a href="#project-${p.slug}"><strong>${esc(p.title)}</strong><span>${esc(p.location)}</span><span>${esc(p.type)}</span><img src="${p.images[0]}" alt="" loading="lazy"></a></li>`).join("");
@@ -153,20 +153,74 @@
       requestAnimationFrame(step);
     }
   }), { threshold: .2 });
-  document.querySelectorAll(".tile, .numbers strong").forEach(el => io.observe(el));
+  document.querySelectorAll(".numbers strong").forEach(el => io.observe(el));
 
-  /* Services: a render follows the cursor over each row */
-  const peek = $("#servPeek"), peekImg = $("img", peek), serv = $("#services");
-  $("#servList").querySelectorAll("li").forEach(li => {
-    li.addEventListener("mouseenter", () => { peekImg.src = li.dataset.img; peek.classList.add("on"); });
-    li.addEventListener("mouseleave", () => peek.classList.remove("on"));
-  });
-  serv.addEventListener("mousemove", e => { const r = serv.getBoundingClientRect(); peek.style.left = (e.clientX - r.left) + "px"; peek.style.top = (e.clientY - r.top) + "px"; });
+  /* Opening: unlock scrolling once the arch has opened onto the hero */
+  if (document.documentElement.classList.contains("lock")) setTimeout(() => document.documentElement.classList.remove("lock"), 3300);
+
+  /* Floating arch preview: a render follows the cursor over a list and changes from row to row */
+  function floater(rows, srcOf) {
+    if (!matchMedia("(hover: hover) and (min-width: 761px)").matches) return;
+    const fl = document.createElement("div"); fl.className = "floater"; fl.setAttribute("aria-hidden", "true"); document.body.appendChild(fl);
+    const imgs = {}; let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0, idle = 0;
+    const loop = () => {
+      const dx = tx - x; x += dx * .14; y += (ty - y) * .14;
+      const rot = reduce ? 0 : clamp(dx * .04, -7, 7);
+      fl.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot}deg)`;
+      if (on || Math.abs(dx) > .5 || ++idle < 40) raf = requestAnimationFrame(loop); else raf = 0;
+    };
+    rows.forEach(row => {
+      row.addEventListener("mouseenter", e => {
+        const src = srcOf(row);
+        if (!imgs[src]) { const im = new Image(); im.src = src; im.alt = ""; fl.appendChild(im); imgs[src] = im; }
+        Object.values(imgs).forEach(im => im.classList.toggle("show", im === imgs[src]));
+        if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
+        on = true; idle = 0; fl.classList.add("on"); if (!raf) raf = requestAnimationFrame(loop);
+      });
+      row.addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; });
+      row.addEventListener("mouseleave", () => { on = false; fl.classList.remove("on"); });
+    });
+    addEventListener("scroll", () => { if (on) { on = false; fl.classList.remove("on"); } }, { passive: true });
+  }
+  floater([...$("#servList").querySelectorAll("li")], li => li.dataset.img);
+  floater([...$("#allList").querySelectorAll("a")], a => $("img", a).getAttribute("src"));
+
+  /* Arch reveal: every render opens out of the Avahî arch as it scrolls into view, then settles into a rectangle */
+  const setArch = (el, p) => {
+    if (el._p === p) return; el._p = p;
+    const w = el.offsetWidth, h = el.offsetHeight, side = w * .2 * (1 - p), vw = w - 2 * side;
+    const top = h * .42 * (1 - p), r = (vw / 2) * (1 - p * p * p);
+    el.style.clipPath = p >= 1 ? "none" : `inset(${top.toFixed(1)}px ${side.toFixed(1)}px 0px ${side.toFixed(1)}px round ${r.toFixed(1)}px ${r.toFixed(1)}px 0px 0px)`;
+    el.style.setProperty("--s", (1.2 - .2 * p).toFixed(4));
+  };
+  function archFrame() {
+    const vh = innerHeight;
+    document.querySelectorAll(document.body.classList.contains("in-project") ? "#project .arch" : "#home .arch").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top >= vh) return setArch(el, 0);
+      if (r.bottom < 0) return;
+      const t = clamp((vh - r.top) / (Math.min(r.height, vh) * .9 + vh * .15));
+      setArch(el, +(1 - Math.pow(1 - t, 3)).toFixed(3));
+    });
+  }
+
+  /* Name window: the AVAHÎ letters grow until you fall through them into the render */
+  const nameSec = $("#name"), nameWord = $("#nameWord"), nameBg = $("#nameBg"), nameSub = $("#nameSub");
+  function nameFrame() {
+    const r = nameSec.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+    const t = clamp(-r.top / (nameSec.offsetHeight - innerHeight));
+    nameWord.style.transform = `scale(${(1 + Math.pow(t, 2.4) * 26).toFixed(3)})`;
+    nameWord.style.opacity = 1 - clamp((t - .35) / .25);
+    nameBg.style.opacity = clamp((t - .35) / .3);
+    nameSub.style.opacity = 1 - clamp(t * 4);
+  }
 
   /* Scroll-linked: intro words and contact parallax */
   const contactBg = $(".contact-bg");
   function frame() {
+    archFrame();
     if (!document.body.classList.contains("in-project")) {
+      nameFrame();
       const vh = innerHeight, ri = intro.getBoundingClientRect();
       if (ri.top < vh && ri.bottom > 0) {
         const k = clamp((vh * .85 - ri.top) / (ri.height + vh * .2));
@@ -196,7 +250,7 @@
         <dl class="p-meta">${[["Year", p.year], ["Location", p.location], ["Type of project", p.type], ["Area", p.area], ["Capacity", p.capacity], ["Our role", p.role], ["Status", p.status], ["Software", p.software]].filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         <div class="desc">${String(p.text).split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
       </div>
-      <div class="gallery">${p.images.slice(1).map((src, k) => `<button data-k="${k + 1}" aria-label="Open image ${k + 2} of ${p.images.length}"><img src="${src}" alt="${esc(p.title)}, view ${k + 2}" loading="lazy"></button>`).join("")}</div>
+      <div class="gallery">${p.images.slice(1).map((src, k) => `<button class="arch" data-k="${k + 1}" aria-label="Open image ${k + 2} of ${p.images.length}"><img src="${src}" alt="${esc(p.title)}, view ${k + 2}" loading="lazy"></button>`).join("")}</div>
       ${(p.drawings || []).map(dr => `<figure class="p-plan"><figcaption>${esc(dr.caption)}</figcaption><img src="${dr.src}" alt="${esc(dr.caption)}, ${esc(p.title)}" loading="lazy"></figure>`).join("")}
       <a class="p-next" href="#project-${n.slug}"><small>Next project</small><strong>${esc(n.title)}</strong></a>`;
     view.hidden = false;
