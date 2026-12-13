@@ -193,15 +193,13 @@
     view.innerHTML = `
       <div class="p-hero"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}"></div>
       <div class="p-head">
-        <div><a class="p-back" href="#work">Back to all projects</a><h1>${esc(p.title)}</h1><p class="desc">${esc(p.text)}</p></div>
-        <dl class="p-meta">
-          <div><dt>Location</dt><dd>${esc(p.location)}</dd></div>
-          <div><dt>Type</dt><dd>${esc(p.type)}</dd></div>
-          <div><dt>My role</dt><dd>${esc(p.role)}</dd></div>
-          <div><dt>Software</dt><dd>${esc(p.software)}</dd></div>
-        </dl>
+        <a class="p-back" href="#work">Back to all projects</a>
+        <h1>${esc(p.title)}</h1>
+        <dl class="p-meta">${[["Year", p.year], ["Location", p.location], ["Type of project", p.type], ["Capacity", p.capacity], ["Our role", p.role], ["Status", p.status], ["Software", p.software]].filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <div class="desc">${String(p.text).split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
       </div>
       <div class="gallery">${p.images.slice(1).map((src, k) => `<button data-k="${k + 1}" aria-label="Open image ${k + 2} of ${p.images.length}"><img src="${src}" alt="${esc(p.title)}, view ${k + 2}" loading="lazy"></button>`).join("")}</div>
+      ${p.plan ? `<figure class="p-plan"><img src="${p.plan}" alt="Site plan of ${esc(p.title)}" loading="lazy"><figcaption>Site plan</figcaption></figure>` : ""}
       <a class="p-next" href="#project-${n.slug}"><small>Next project</small><strong>${esc(n.title)}</strong></a>`;
     view.hidden = false;
     document.body.classList.add("in-project");

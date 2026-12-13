@@ -172,20 +172,23 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .p-hero { position: relative; height: 86svh; min-height: 420px; overflow: hidden; background: var(--deep); }
 .p-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; animation: settle 1.6s var(--ease) both; }
 @keyframes settle { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
-.p-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 80px); padding: clamp(40px, 6vw, 80px) var(--pad); }
+.p-head { padding: clamp(40px, 6vw, 88px) var(--pad) clamp(40px, 6vw, 80px); }
 .p-back { display: inline-block; margin-bottom: 28px; font-size: 15px; color: var(--mute); text-decoration: none; }
 .p-back:hover { color: var(--ink); }
 .p-head h1:focus { outline: none; }
-.p-head h1 { font-size: clamp(40px, 6vw, 88px); letter-spacing: -.04em; }
-.p-head .desc { margin-top: 28px; max-width: 62ch; color: #45423D; }
-.p-meta { align-self: end; display: grid; gap: 16px; border-top: 1px solid var(--charcoal); padding-top: 18px; }
-.p-meta div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; font-size: 15px; }
-.p-meta dt { color: var(--mute); }
-.gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding: 0 var(--pad) clamp(48px, 7vw, 100px); }
-.gallery button { grid-column: span 6; overflow: hidden; background: var(--line); aspect-ratio: 4/3; }
-.gallery button:nth-child(3n+1) { grid-column: span 12; aspect-ratio: 16/8; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.gallery button:hover img { transform: scale(1.025); }
+.p-head h1 { font-size: clamp(44px, 7vw, 112px); letter-spacing: -.045em; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 18px clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 48px); padding-top: 20px; border-top: 1px solid var(--charcoal); }
+.p-meta div { display: grid; gap: 4px; font-size: 15px; }
+.p-meta dt { color: var(--mute); font-size: 14px; }
+.desc { margin-top: clamp(36px, 5vw, 64px); margin-left: auto; max-width: 60ch; display: grid; gap: 18px; color: #45423D; font-size: clamp(17px, 1.3vw, 19px); }
+.desc p:first-child { font-family: "Space Grotesk"; font-size: clamp(21px, 2vw, 28px); line-height: 1.35; letter-spacing: -.015em; color: var(--ink); }
+.gallery { display: grid; gap: clamp(12px, 1.6vw, 24px); padding: 0 var(--pad) clamp(48px, 7vw, 100px); }
+.gallery button { overflow: hidden; background: var(--line); cursor: zoom-in; }
+.gallery img { width: 100%; height: auto; max-height: 92svh; object-fit: cover; transition: transform .8s var(--ease); }
+.gallery button:hover img { transform: scale(1.02); }
+.p-plan { margin: 0 var(--pad) clamp(56px, 8vw, 120px); border-top: 1px solid var(--charcoal); padding-top: 20px; }
+.p-plan img { width: 100%; max-width: 1100px; margin: clamp(24px, 4vw, 56px) auto 0; mix-blend-mode: multiply; }
+.p-plan figcaption { color: var(--mute); font-size: 15px; grid-row: 1; }
 .p-next { display: block; padding: clamp(48px, 7vw, 96px) var(--pad); background: var(--deep); color: #fff; text-decoration: none; }
 .p-next small { display: block; color: var(--sand); font-size: 15px; margin-bottom: 10px; }
 .p-next strong { font-family: "Space Grotesk"; font-weight: 400; font-size: clamp(30px, 5vw, 72px); letter-spacing: -.035em; line-height: 1.05; }
@@ -223,9 +226,8 @@ body.in-project .bar { background: rgba(34, 34, 33, .92); }
   .serv-list li { grid-template-columns: 1fr; gap: 10px; }
   .serv-peek { display: none; }
   .why-grid, .numbers { grid-template-columns: 1fr; }
-  .about, .p-head { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
   .portrait { max-width: 260px; }
-  .gallery button, .gallery button:nth-child(3n+1) { grid-column: span 12; aspect-ratio: 4/3; }
   .lightbox { grid-template-areas: "img img" "prev next"; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; }
   .lightbox img { grid-area: img; } .lb-prev { grid-area: prev; } .lb-next { grid-area: next; }
   .lb-prev, .lb-next { height: 56px !important; }
