@@ -400,5 +400,24 @@ window.PROJECTS = [
       "img/h4-6.webp",
       "img/h4-7.webp"
     ]
+  },
+  {
+    "slug": "neoclassical-house-duhok",
+    "title": "Neoclassical House",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2025",
+    "status": "Built",
+    "area": "200 m²",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A private house of about 200 m² in Duhok, designed in a neoclassical style. We produced the exterior visualization, and the house was built in 2025.\n\nThe cream stone front is arranged around a central portico of fluted pilasters, with a deep cornice above and a wrought-iron balcony between the two floors. Tall black-framed windows sit in moulded surrounds on either side.\n\nAt street level, a panelled stone wall with lit pillars and a dark slatted gate keeps the house private while carrying the same calm, ordered lines as the façade.",
+    "images": [
+      "img/n14-1.webp"
+    ],
+    "hero": [
+      "img/n14-1.webp"
+    ]
   }
 ];
