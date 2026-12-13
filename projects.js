@@ -145,5 +145,28 @@ window.PROJECTS = [
     "img/j5-2.webp",
     "img/j5-3.webp"
   ]
+},
+{
+  "slug": "coffee-shop-zakho",
+  "title": "Coffee Shop",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Hospitality",
+  "year": "2025",
+  "status": "Concept proposal",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A long coffee shop in Zakho, planned as a series of seating areas along one open room, from soft lounge corners to dining tables and a long shared table for work and meetings.\n\nThe mood is warm and industrial. Dark grid ceilings and concrete-textured columns sit against exposed brick arches, walnut wall panels and timber floors, while clusters of glass pendants hang low over the tables.\n\nColour comes from the furniture: tan leather armchairs, bold red lounge seats and pale bouclé sofas. Long planters with greenery split the room into calmer zones, and soft wall lights keep the space intimate in the evening.",
+  "images": [
+    "img/c6-1.webp",
+    "img/c6-2.webp",
+    "img/c6-3.webp",
+    "img/c6-4.webp"
+  ],
+  "hero": [
+    "img/c6-1.webp",
+    "img/c6-2.webp",
+    "img/c6-3.webp"
+  ]
 }
 ];
