@@ -252,7 +252,7 @@ window.PROJECTS = [
 },
 {
   "slug": "prime-view-master-suite",
-  "title": "Prime View Master Suite",
+  "title": "Master Bedroom",
   "location": "Duhok, Iraq",
   "country": "Iraq",
   "type": "Residential",
@@ -320,7 +320,7 @@ window.PROJECTS = [
 },
 {
   "slug": "french-village-master-bedroom",
-  "title": "French Village Master Bedroom",
+  "title": "Master Bedroom",
   "location": "Duhok, Iraq",
   "country": "Iraq",
   "type": "Residential",
