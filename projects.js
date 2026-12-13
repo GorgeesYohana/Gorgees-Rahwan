@@ -472,5 +472,25 @@ window.PROJECTS = [
     "hero": [
       "img/g18-1.webp"
     ]
+  },
+  {
+    "slug": "master-bedroom-erbil",
+    "title": "Master Bedroom",
+    "location": "Erbil, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A master bedroom in a private home in Erbil. We produced the 3D visualization, and the room was built in 2026.\n\nThe palette is quiet and warm: tall walnut panels with a soft cove of light behind the bed, a linen headboard, and caramel velvet on the bedding and a curved bench at its foot.\n\nAcross the room, pale panelled walls hold the screen and a dressing table with an organic mirror and a small round stool, keeping the side of the room light and calm.",
+    "images": [
+      "img/e19-1.webp",
+      "img/e19-2.webp",
+      "img/e19-3.webp"
+    ],
+    "hero": [
+      "img/e19-1.webp"
+    ]
   }
 ];
