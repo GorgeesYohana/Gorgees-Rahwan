@@ -419,5 +419,25 @@ window.PROJECTS = [
     "hero": [
       "img/n14-1.webp"
     ]
+  },
+  {
+    "slug": "living-dining-duhok",
+    "title": "Living and Dining Area",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2024",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "The living and dining area of a home in French Village 2, a residential development in Duhok. We produced the 3D visualization, and the space was built in 2024.\n\nThe living room is set in soft cream and warm gold. A book-matched marble wall stands behind the sofas, a black marble column holds the screen and a linear fire, and a cloud of glass leaves hangs from a glowing ceiling cove.\n\nThe dining side turns warmer, with a fluted island bar, deep red velvet stools and walnut panelling around lit glass display cabinets.",
+    "images": [
+      "img/l15-1.webp",
+      "img/l15-2.webp",
+      "img/l15-3.webp"
+    ],
+    "hero": [
+      "img/l15-1.webp"
+    ]
   }
 ];
