@@ -492,5 +492,25 @@ window.PROJECTS = [
     "hero": [
       "img/e19-1.webp"
     ]
+  },
+  {
+    "slug": "living-dining-prime-village",
+    "title": "Living and Dining Area",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Built",
+    "role": "Interior design, 3D visualization, site visits",
+    "software": "3ds Max, Corona Renderer",
+    "text": "The living and dining area of a home in Prime Village, a residential complex in Duhok. We designed the space, produced the 3D visualization and followed it on site while it was built in 2026.\n\nWarm timber panelling runs the length of the living wall, with slim black shelving holding books and sculpture around the screen. A long travertine dining table sits under a linear pendant, ringed by soft bouclé chairs.\n\nThe kitchen side continues in the same timber, with tall fluted-glass display cabinets, a travertine island bar and herringbone floors tying the whole space together.",
+    "images": [
+      "img/v20-1.webp",
+      "img/v20-2.webp",
+      "img/v20-3.webp"
+    ],
+    "hero": [
+      "img/v20-1.webp"
+    ]
   }
 ];
