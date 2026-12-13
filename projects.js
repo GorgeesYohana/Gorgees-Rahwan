@@ -220,5 +220,34 @@ window.PROJECTS = [
     "img/m8-2.webp",
     "img/m8-4.webp"
   ]
+},
+{
+  "slug": "bathroom-zakho",
+  "title": "Bathroom",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2025",
+  "status": "Built",
+  "area": "8.7 m²",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A compact bathroom in Zakho, about three metres by three, with room for a free-standing bath, a walk-in shower and a wall-hung WC. The goal was a space that feels like a quiet spa rather than a small room.\n\nEvery wall is finished in soft, cloudy decorative plaster in warm sand tones. A rough stone vanity on a floating timber drawer unit holds a carved stone basin, with a round rope mirror above and a narrow strip of green plaster beside it for contrast.\n\nFrameless glass keeps the shower and bath open to the room. Brushed brass taps, a woven macramé hanging, a stone planter and white marble floors with fine gold veins finish the calm, natural palette, while a recessed ceiling with a light strip softens the space.",
+  "images": [
+    "img/w9-1.webp",
+    "img/w9-2.webp",
+    "img/w9-3.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/w9-drawings.webp",
+      "caption": "Plan and wall details"
+    }
+  ],
+  "hero": [
+    "img/w9-1.webp",
+    "img/w9-2.webp",
+    "img/w9-3.webp"
+  ]
 }
 ];
