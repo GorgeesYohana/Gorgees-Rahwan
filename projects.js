@@ -311,6 +311,7 @@ window.PROJECTS = [
     "img/k12-2.webp",
     "img/k12-3.webp"
   ],
+  "drawings": [{"src": "img/k12-plan.webp", "caption": "Plan and elevations"}],
   "hero": [
     "img/k12-3.webp",
     "img/k12-2.webp",
