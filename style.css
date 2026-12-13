@@ -107,6 +107,9 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .tile .meta { color: var(--mute); font-size: 15px; white-space: nowrap; }
 .tile .view { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: var(--sand); color: var(--charcoal); display: grid; place-items: center; font-size: 15px; font-weight: 500; transform: scale(0); transition: transform .5s var(--ease); }
 .tile:hover .view, .tile:focus-visible .view { transform: scale(1); }
+.feat-grid.solo .tile { grid-column: 1 / -1; margin-top: 0; }
+.feat-grid.solo .tile .ph { aspect-ratio: 16/8; }
+.more[hidden] { display: none; }
 .more { display: flex; margin: clamp(48px, 6vw, 80px) auto 0; }
 .all { margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--charcoal); }
 .all-title { font-size: 15px; font-family: Inter; letter-spacing: 0; color: var(--mute); padding: 18px 0; }

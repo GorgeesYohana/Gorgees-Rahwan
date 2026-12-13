@@ -8,14 +8,9 @@
 
   /* Hero: each render moves like a camera shot. A depth map of the render
      drives a WebGL parallax, so near objects move more than far ones. */
-  const heroSet = [
-    ["verda-padel-club-reception", "img/d05.webp", "push"],
-    ["jewelry-shop", "img/d06.webp", "truck"],
-    ["master-bedroom-private-villa", "img/d12.webp", "dolly"],
-    ["library-caf-outdoor-seating", "img/d02.webp", "crane"],
-    ["villa-kitchen-dining", "img/d10.webp", "orbit"],
-    ["sipsense-coffee-shop", "img/d03.webp", "push"],
-  ].map(([slug, depth, move]) => ({ p: bySlug(slug), depth, move })).filter(x => x.p);
+  const MOVE_ORDER = ["push", "truck", "dolly", "crane", "orbit"];
+  const heroSet = P.flatMap(p => (p.hero || []).map(img => ({ p, img, depth: "img/depth/" + img.split("/").pop() })))
+    .map((x, i) => ({ ...x, move: MOVE_ORDER[i % MOVE_ORDER.length] }));
   const SHOT = 8400, FADE = 1400; // each shot plays 8.4 s; a new one starts every 7 s
   const slides = $("#heroSlides"), nowT = $("#nowTitle"), nowP = $("#nowPlace"), nowBar = $("#nowBar");
   const caption = i => {
@@ -35,7 +30,7 @@
   if (gl) startGL(gl); else startStill();
 
   function startStill() {
-    heroSet.forEach((x, i) => { const im = new Image(); im.src = x.p.images[0]; im.alt = ""; if (i) im.loading = "lazy"; slides.appendChild(im); });
+    heroSet.forEach((x, i) => { const im = new Image(); im.src = x.img; im.alt = ""; if (i) im.loading = "lazy"; slides.appendChild(im); });
     const imgs = [...slides.children]; let hi = -1;
     const next = () => { hi = (hi + 1) % heroSet.length; imgs.forEach((im, i) => { im.classList.toggle("on", i === hi); }); caption(hi); };
     next();
@@ -67,7 +62,7 @@
     const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
     const ready = [];
     const prep = async i => { if (ready[i] !== undefined) return ready[i];
-      ready[i] = null; const [im, dp] = await Promise.all([loadImg(heroSet[i].p.images[0]), loadImg(heroSet[i].depth)]);
+      ready[i] = null; const [im, dp] = await Promise.all([loadImg(heroSet[i].img), loadImg(heroSet[i].depth)]);
       try { ready[i] = im && dp ? { img: tex(im), dep: tex(dp), w: im.width, h: im.height } : false; } catch (e) { ready[i] = false; } return ready[i]; };
     const size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); g.viewport(0, 0, cv.width, cv.height); };
     addEventListener("resize", size);
@@ -124,14 +119,17 @@
     const countries = byCount(P.map(p => p.country || "Iraq"));
     $("#workSummary").textContent = `${list(types)} projects in ${list(cities)}.`;
     $("#moreBtn").textContent = `See all ${P.length} projects`;
+    $("#moreBtn").hidden = P.length <= 6;
     const np = $("#numProjects"); np.dataset.n = P.length; np.textContent = P.length;
+    $("#numProjectsText").textContent = P.length === 1 ? "project in this portfolio" : "projects in this portfolio";
     const nc = $("#numCountries"); nc.dataset.n = countries.length; nc.textContent = countries.length;
     $("#numCountriesText").textContent = `${countries.length === 1 ? "country" : "countries"} with our designs: ${list(countries)}`;
   }
 
   /* Selected projects */
-  const featSlugs = ["jewelry-shop", "verda-padel-club-reception", "library-caf-outdoor-seating", "master-bedroom-private-villa", "sipsense-coffee-shop", "villa-kitchen-dining"];
-  $("#featGrid").innerHTML = featSlugs.map(bySlug).filter(Boolean).map(p => `
+  const feat = P.slice(0, 6);
+  $("#featGrid").classList.toggle("solo", feat.length === 1);
+  $("#featGrid").innerHTML = feat.map(p => `
     <a class="tile" href="#project-${p.slug}">
       <div class="ph"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy"><span class="view" aria-hidden="true">View</span></div>
       <div class="cap"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.location)}, ${esc(p.type)}</span></div>
