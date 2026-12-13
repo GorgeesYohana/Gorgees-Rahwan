@@ -567,5 +567,28 @@ window.PROJECTS = [
         "caption": "Plan"
       }
     ]
+  },
+  {
+    "slug": "living-dining-river-view",
+    "title": "Living and Dining Area",
+    "location": "Zakho, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "The living and dining area of a private villa in River View, a residential complex in Zakho. We produced the 3D visualization, and the space was built in 2026.\n\nThe living room is light and soft: cream walls with slim panelling, a curved bouclé sofa, deep blue velvet armchairs and nested timber tables on upholstered bases, all under a rounded ceiling cove and a glass chandelier.\n\nThe dining side opens onto a cream shaker-style kitchen with a marble splashback and a lit glass cabinet, with a long marble table and sculptural white chairs on herringbone floors.",
+    "images": [
+      "img/rv23-1.webp",
+      "img/rv23-2.webp",
+      "img/rv23-3.webp",
+      "img/rv23-4.webp",
+      "img/rv23-5.webp",
+      "img/rv23-6.webp"
+    ],
+    "hero": [
+      "img/rv23-1.webp"
+    ]
   }
 ];
