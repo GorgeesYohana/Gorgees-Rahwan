@@ -249,5 +249,29 @@ window.PROJECTS = [
     "img/w9-2.webp",
     "img/w9-3.webp"
   ]
+},
+{
+  "slug": "prime-view-master-suite",
+  "title": "Prime View Master Suite",
+  "location": "Duhok, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2025",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A master bedroom with its own bathroom in an apartment at Prime View, a development of two residential towers in Duhok. The brief was a suite that feels rich and warm, with one strong colour carried through both rooms.\n\nIn the bedroom, deep red velvet panels framed in thin brass lines rise behind the bed, set between curved walls of soft marbled plaster. A recessed ceiling with a glowing cove, black-shaded brass lamps and patterned ottomans on herringbone floors complete the space, with a textured red wall framing the screen opposite.\n\nThe bathroom continues the same red in fluted wall panels and an arched plaster niche over the vanity, flanked by lit black shelving with brass trim. White marble walls and floors, matte black fittings and a walk-in glass shower keep it crisp and balanced.",
+  "images": [
+    "img/p10-1.webp",
+    "img/p10-2.webp",
+    "img/p10-3.webp",
+    "img/p10-4.webp",
+    "img/p10-5.webp"
+  ],
+  "hero": [
+    "img/p10-2.webp",
+    "img/p10-1.webp",
+    "img/p10-4.webp"
+  ]
 }
 ];
