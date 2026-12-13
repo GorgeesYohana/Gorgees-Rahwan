@@ -294,5 +294,27 @@ window.PROJECTS = [
     "img/r11-1.webp",
     "img/r11-2.webp"
   ]
+},
+{
+  "slug": "villa-kitchen-dining-zakho",
+  "title": "Villa Kitchen and Dining",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2025",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "The kitchen and dining area of a private villa in Zakho, planned as one bright, connected space for family meals and everyday cooking.\n\nThe room is dressed in a classic language: white walls with carved panel mouldings, a deep cornice and ceiling roses, and tall French windows that open onto the garden. Warm oak cabinetry and tall walnut columns break the white and add depth.\n\nA long island with a fluted front and marble top faces the windows, lined with dark velvet bar stools on slim brass legs. Beside it, an oval walnut dining table on a fluted base is set with green velvet chairs, under sculptural glass and brass chandeliers.",
+  "images": [
+    "img/k12-1.webp",
+    "img/k12-2.webp",
+    "img/k12-3.webp"
+  ],
+  "hero": [
+    "img/k12-3.webp",
+    "img/k12-2.webp",
+    "img/k12-1.webp"
+  ]
 }
 ];
