@@ -75,6 +75,49 @@ window.PROJECTS = [
     ]
   },
   {
+    "slug": "neoclassical-villa-duhok",
+    "title": "Neoclassical Villa",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Proposal",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A Christmas proposal for a neoclassical villa in Duhok. We produced the exterior 3D visualization, showing the house dressed for the holidays on a snowy winter evening.\n\nThe cream stone façade is arranged around a columned central bay under a mansard roof, with tall arched glazing at the entrance and wrought-iron balconies on either side.\n\nGarlands, wreaths and warm lights trace the roofline and the entrance arch, and snow-covered firs line the curving drive, so the house reads as a festive scene from the street to the front door.",
+    "images": [
+      "img/x24-1.webp",
+      "img/x24-2.webp",
+      "img/x24-3.webp",
+      "img/x24-4.webp"
+    ],
+    "hero": [
+      "img/x24-1.webp"
+    ]
+  },
+  {
+    "slug": "hillside-house-duhok",
+    "title": "Hillside House",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Proposal",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A proposal for a private house in Duhok, set on a hillside with open views of the surrounding mountains. We produced the exterior 3D visualization.\n\nThe house is made of two simple stacked volumes: a thin concrete roof and floor plates, rough stone walls and dark vertical timber cladding, with deep overhangs that shade the glazing.\n\nThe views are taken low among the grasses and olive trees, so the building sits quietly in the dry landscape, reached by a gravel track from the hills.",
+    "images": [
+      "img/x25-1.webp",
+      "img/x25-2.webp",
+      "img/x25-3.webp",
+      "img/x25-4.webp",
+      "img/x25-5.webp"
+    ],
+    "hero": [
+      "img/x25-1.webp"
+    ]
+  },
+  {
     "slug": "verda-padel-club-reception",
     "title": "Verda Padel Club Reception",
     "location": "Zakho, Iraq",

@@ -105,7 +105,7 @@ html.lock, html.lock body { overflow: hidden; background: var(--deep); }
 .name { position: relative; height: 250svh; background: var(--deep); }
 .name-stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .name-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.name-word { position: relative; font: 600 clamp(84px, 24vw, 420px)/.9 "Space Grotesk", sans-serif; letter-spacing: -.04em; white-space: nowrap; color: transparent; background: url(img/j5-1.webp) center / cover; -webkit-background-clip: text; background-clip: text; animation: pan 18s ease-in-out infinite alternate; will-change: transform; }
+.name-word { position: relative; font: 600 clamp(84px, 24vw, 420px)/.9 "Space Grotesk", sans-serif; letter-spacing: -.04em; white-space: nowrap; color: transparent; background: url(img/p05-1.webp) center / cover; -webkit-background-clip: text; background-clip: text; animation: pan 18s ease-in-out infinite alternate; will-change: transform; }
 @keyframes pan { from { background-position: 30% 40%; } to { background-position: 70% 60%; } }
 .name-sub { position: absolute; bottom: 10svh; left: 0; right: 0; text-align: center; color: var(--sand); font: 500 14px "Space Grotesk", sans-serif; letter-spacing: .3em; text-transform: uppercase; }
 
