@@ -382,6 +382,41 @@ window.PROJECTS = [
     ]
   },
   {
+    "slug": "boys-bedroom-duhok",
+    "title": "Boy's Bedroom",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2024",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A boy's bedroom with a single bed in an apartment at Prime View, a development of two residential towers in Duhok. We produced the 3D visualization, and the room was built.\n\nSoft green plaster walls frame a backlit arched niche behind the bed, painted with tall tropical leaves. A round alphabet rug and a small ottoman give the room a playful, relaxed feel.\n\nOpposite the bed, a fluted green panel holds the screen above a long timber desk with a rounded bouclé chair, so the room works for rest and for study.",
+    "images": [
+      "img/g17-1.webp",
+      "img/g17-2.webp"
+    ]
+  },
+  {
+    "slug": "girls-bedroom-duhok",
+    "title": "Girls' Bedroom",
+    "location": "Duhok, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2024",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A bedroom for two girls, with two single beds, in an apartment at Prime View, a development of two residential towers in Duhok. We produced the 3D visualization, and the room was built.\n\nThe room is drawn in soft pinks. Each bed sits under its own lit arch with a smiling moon and a small crown, set against a wall of painted cloud shapes, with a pink alphabet rug between them.\n\nAlong the side wall, two desks with rounded chairs sit under arched shelving, giving each girl her own place to study.",
+    "images": [
+      "img/g18-1.webp",
+      "img/g18-2.webp"
+    ],
+    "hero": [
+      "img/g18-1.webp"
+    ]
+  },
+  {
     "slug": "villa-kitchen-dining-zakho",
     "title": "Villa Kitchen and Dining",
     "location": "Zakho, Iraq",
@@ -599,39 +634,6 @@ window.PROJECTS = [
     "images": [
       "img/h4-6.webp",
       "img/h4-7.webp"
-    ]
-  },
-  {
-    "slug": "boys-bedroom-duhok",
-    "title": "Boy's Bedroom",
-    "location": "Duhok, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A boy's bedroom with a single bed in an apartment at Prime View, a development of two residential towers in Duhok. We produced the 3D visualization, and the room was built.\n\nSoft green plaster walls frame a backlit arched niche behind the bed, painted with tall tropical leaves. A round alphabet rug and a small ottoman give the room a playful, relaxed feel.\n\nOpposite the bed, a fluted green panel holds the screen above a long timber desk with a rounded bouclé chair, so the room works for rest and for study.",
-    "images": [
-      "img/g17-1.webp",
-      "img/g17-2.webp"
-    ]
-  },
-  {
-    "slug": "girls-bedroom-duhok",
-    "title": "Girls' Bedroom",
-    "location": "Duhok, Iraq",
-    "country": "Iraq",
-    "type": "Residential",
-    "status": "Built",
-    "role": "3D visualization",
-    "software": "3ds Max, Corona Renderer",
-    "text": "A bedroom for two girls, with two single beds, in an apartment at Prime View, a development of two residential towers in Duhok. We produced the 3D visualization, and the room was built.\n\nThe room is drawn in soft pinks. Each bed sits under its own lit arch with a smiling moon and a small crown, set against a wall of painted cloud shapes, with a pink alphabet rug between them.\n\nAlong the side wall, two desks with rounded chairs sit under arched shelving, giving each girl her own place to study.",
-    "images": [
-      "img/g18-1.webp",
-      "img/g18-2.webp"
-    ],
-    "hero": [
-      "img/g18-1.webp"
     ]
   }
 ];
