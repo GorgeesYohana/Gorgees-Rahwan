@@ -204,10 +204,11 @@ window.PROJECTS = [
   "location": "Zakho, Iraq",
   "country": "Iraq",
   "type": "Residential",
+  "year": "2024",
   "status": "Built",
   "role": "3D visualization",
   "software": "3ds Max, Corona Renderer",
-  "text": "A master bedroom in the New Zakho Complex, Zakho, designed in a Bohemian style. The aim was a room that feels relaxed, natural and collected over time rather than bought in one piece.\n\nBehind the bed, three arched niches in sage plaster are framed in timber, each holding a woven rattan pendant or a macramé hanging. Exposed timber beams cross the ceiling, and warm wood panelling runs along the lower walls.\n\nOpposite, a sculpted green relief wall fans out like a sunburst around a rattan mirror, beside timber cladding and a low media unit. A sage velvet bed with berry cushions, a peacock chair, woven baskets and a patterned rug on herringbone floors complete the layered, earthy palette.",
+  "text": "A master bedroom in a private villa in the New Zakho Complex, Zakho, the same villa as our boy's bedroom, designed in a Bohemian style. The aim was a room that feels relaxed, natural and collected over time rather than bought in one piece.\n\nBehind the bed, three arched niches in sage plaster are framed in timber, each holding a woven rattan pendant or a macramé hanging. Exposed timber beams cross the ceiling, and warm wood panelling runs along the lower walls.\n\nOpposite, a sculpted green relief wall fans out like a sunburst around a rattan mirror, beside timber cladding and a low media unit. A sage velvet bed with berry cushions, a peacock chair, woven baskets and a patterned rug on herringbone floors complete the layered, earthy palette.",
   "images": [
     "img/m8-1.webp",
     "img/m8-2.webp",
