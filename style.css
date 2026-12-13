@@ -129,6 +129,9 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .serv-peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .serv-peek img { width: 100%; height: 100%; object-fit: cover; }
 
+.tools { margin-top: 28px; color: var(--soft); font-size: 15px; }
+.tools span { color: var(--sand); margin-right: 14px; }
+
 /* Numbers */
 .numbers { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--deep); color: #fff; padding: 0 var(--pad) clamp(80px, 10vw, 140px); gap: 24px; }
 .numbers div { border-top: 1px solid var(--sand); padding-top: 22px; }
