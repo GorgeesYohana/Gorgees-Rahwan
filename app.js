@@ -113,6 +113,22 @@
   intro.innerHTML = intro.textContent.trim().split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(" ");
   const words = [...intro.querySelectorAll(".w")];
 
+  /* Summary lines and numbers are built from projects.js, so adding a project updates them */
+  {
+    const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+    const uniq = a => [...new Set(a)];
+    const byCount = arr => { const c = {}; arr.forEach(x => c[x] = (c[x] || 0) + 1); return Object.keys(c).sort((x, y) => c[y] - c[x]); };
+    const city = p => p.location.split(",")[0].trim();
+    const types = byCount(P.map(p => p.type)).map((t, i) => i ? t.toLowerCase() : t);
+    const cities = byCount(P.map(city));
+    const countries = byCount(P.map(p => p.country || "Iraq"));
+    $("#workSummary").textContent = `${list(types)} projects in ${list(cities)}.`;
+    $("#moreBtn").textContent = `See all ${P.length} projects`;
+    const np = $("#numProjects"); np.dataset.n = P.length; np.textContent = P.length;
+    const nc = $("#numCountries"); nc.dataset.n = countries.length; nc.textContent = countries.length;
+    $("#numCountriesText").textContent = `${countries.length === 1 ? "country" : "countries"} with our designs: ${list(countries)}`;
+  }
+
   /* Selected projects */
   const featSlugs = ["jewelry-shop", "verda-padel-club-reception", "library-caf-outdoor-seating", "master-bedroom-private-villa", "sipsense-coffee-shop", "villa-kitchen-dining"];
   $("#featGrid").innerHTML = featSlugs.map(bySlug).filter(Boolean).map(p => `
@@ -124,7 +140,7 @@
   const more = $("#moreBtn"), all = $("#all");
   more.addEventListener("click", () => {
     const open = all.hidden; all.hidden = !open;
-    more.setAttribute("aria-expanded", open); more.textContent = open ? "Show fewer projects" : "See all 18 projects";
+    more.setAttribute("aria-expanded", open); more.textContent = open ? "Show fewer projects" : `See all ${P.length} projects`;
     if (open) all.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
 
