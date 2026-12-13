@@ -289,6 +289,7 @@ window.PROJECTS = [
     "img/r11-1.webp",
     "img/r11-2.webp"
   ],
+  "drawings": [{"src": "img/r11-plans.webp", "caption": "Floor plans"}],
   "hero": [
     "img/r11-1.webp",
     "img/r11-2.webp"
