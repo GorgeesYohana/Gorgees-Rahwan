@@ -168,5 +168,34 @@ window.PROJECTS = [
     "img/c6-2.webp",
     "img/c6-3.webp"
   ]
+},
+{
+  "slug": "boys-bedroom-zakho",
+  "title": "Boy's Bedroom",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2024",
+  "status": "Built",
+  "role": "Interior design and 3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A bedroom for a young boy in a private villa in the New Zakho Complex, Zakho. The room had to work for sleep, study and play, and still feel calm enough to grow up in.\n\nThe bed wall is built from panels: soft dusty blue on one side, and stone-textured strips separated by dark reveals on the other. A low, rounded bed in caramel upholstery sits on a round rug, with a playful mirror and wooden toys around it.\n\nOpposite, one built-in wall holds everything else. A floating fluted desk in blue runs beneath the screen, with lit open shelves and rounded niches for books and keepsakes, and timber cabinets above. The palette of blue, sand and warm wood keeps the room light and easy to live in.",
+  "images": [
+    "img/b7-1.webp",
+    "img/b7-2.webp",
+    "img/b7-3.webp",
+    "img/b7-4.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/b7-details.webp",
+      "caption": "Wall details"
+    }
+  ],
+  "hero": [
+    "img/b7-1.webp",
+    "img/b7-2.webp",
+    "img/b7-3.webp"
+  ]
 }
 ];
