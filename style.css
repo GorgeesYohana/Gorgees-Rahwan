@@ -190,7 +190,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 400; letter-
 .gallery img { width: 100%; height: auto; max-height: 92svh; object-fit: cover; transition: transform .8s var(--ease); }
 .gallery button:hover img { transform: scale(1.02); }
 .p-plan { margin: 0 var(--pad) clamp(56px, 8vw, 120px); border-top: 1px solid var(--charcoal); padding-top: 20px; }
-.p-plan img { width: 100%; max-width: 1100px; margin: clamp(24px, 4vw, 56px) auto 0; mix-blend-mode: multiply; }
+.p-plan img { width: auto; max-width: min(100%, 1100px); max-height: 150svh; margin: clamp(24px, 4vw, 56px) auto 0; mix-blend-mode: multiply; }
 .p-plan figcaption { color: var(--mute); font-size: 15px; grid-row: 1; }
 .p-next { display: block; padding: clamp(48px, 7vw, 96px) var(--pad); background: var(--deep); color: #fff; text-decoration: none; }
 .p-next small { display: block; color: var(--sand); font-size: 15px; margin-bottom: 10px; }

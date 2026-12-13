@@ -193,11 +193,11 @@
       <div class="p-head">
         <a class="p-back" href="#work">Back to all projects</a>
         <h1>${esc(p.title)}</h1>
-        <dl class="p-meta">${[["Year", p.year], ["Location", p.location], ["Type of project", p.type], ["Capacity", p.capacity], ["Our role", p.role], ["Status", p.status], ["Software", p.software]].filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <dl class="p-meta">${[["Year", p.year], ["Location", p.location], ["Type of project", p.type], ["Area", p.area], ["Capacity", p.capacity], ["Our role", p.role], ["Status", p.status], ["Software", p.software]].filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         <div class="desc">${String(p.text).split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
       </div>
       <div class="gallery">${p.images.slice(1).map((src, k) => `<button data-k="${k + 1}" aria-label="Open image ${k + 2} of ${p.images.length}"><img src="${src}" alt="${esc(p.title)}, view ${k + 2}" loading="lazy"></button>`).join("")}</div>
-      ${p.plan ? `<figure class="p-plan"><img src="${p.plan}" alt="Site plan of ${esc(p.title)}" loading="lazy"><figcaption>Site plan</figcaption></figure>` : ""}
+      ${(p.drawings || []).map(dr => `<figure class="p-plan"><figcaption>${esc(dr.caption)}</figcaption><img src="${dr.src}" alt="${esc(dr.caption)}, ${esc(p.title)}" loading="lazy"></figure>`).join("")}
       <a class="p-next" href="#project-${n.slug}"><small>Next project</small><strong>${esc(n.title)}</strong></a>`;
     view.hidden = false;
     document.body.classList.add("in-project");
