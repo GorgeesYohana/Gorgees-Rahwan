@@ -92,10 +92,10 @@ window.PROJECTS = [
   "type": "Residential",
   "year": "2026",
   "status": "Built",
-  "area": "220 m²",
+  "area": "220 m² built area",
   "role": "Exterior and interior visualization, site visits",
   "software": "3ds Max, Corona Renderer",
-  "text": "A private house of about 220 m² in Ankawa, Erbil, set on an 11 by 20 metre plot. We produced the exterior and interior visualizations, then followed the house on site with visits while it was being built.\n\nThe street front is made of two framed volumes in grey stone, split by a tall timber panel above the entrance. Full-height glazing with slim black frames, a small glass balcony and a fence of dark horizontal slats keep the façade calm and open.\n\nInside, the living area rises through a double-height space. A marbled feature wall, a crystal chandelier and dark timber panels set a warm, rich mood, with the dining area and a cold kitchen with a bar and lit display shelves opening off it. The master bedroom pairs a backlit stone-textured wall with soft fabrics, and the bathrooms continue the palette in grey marble and walnut.",
+  "text": "A private house in Ankawa, Erbil, with 220 m² of built area. We produced the exterior and interior visualizations, then followed the house on site with visits while it was being built.\n\nThe street front is made of two framed volumes in grey stone, split by a tall timber panel above the entrance. Full-height glazing with slim black frames, a small glass balcony and a fence of dark horizontal slats keep the façade calm and open.\n\nInside, the living area rises through a double-height space. A marbled feature wall, a crystal chandelier and dark timber panels set a warm, rich mood, with the dining area and a cold kitchen with a bar and lit display shelves opening off it. The master bedroom pairs a backlit stone-textured wall with soft fabrics, and the bathrooms continue the palette in grey marble and walnut.",
   "images": [
     "img/h4-1.webp",
     "img/h4-2.webp",
@@ -107,7 +107,7 @@ window.PROJECTS = [
   ],
   "drawings": [
     {
-      "src": "img/h4-plans.webp",
+      "src": "img/h4-plans.webp?v=2",
       "caption": "Floor plans"
     }
   ],
