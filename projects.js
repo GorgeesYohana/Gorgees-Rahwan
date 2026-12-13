@@ -511,6 +511,12 @@ window.PROJECTS = [
     ],
     "hero": [
       "img/v20-1.webp"
+    ],
+    "drawings": [
+      {
+        "src": "img/v20-drawings.webp",
+        "caption": "Plan and elevations"
+      }
     ]
   }
 ];
