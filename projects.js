@@ -54,5 +54,34 @@ window.PROJECTS = [
     "img/p05-4.webp",
     "img/p05-2.webp"
   ]
+},
+{
+  "slug": "best-bazar-supermarket",
+  "title": "Best Bazar Supermarket",
+  "location": "Zakho, Iraq",
+  "country": "Iraq",
+  "type": "Commercial",
+  "year": "2024",
+  "status": "Built",
+  "area": "720 m² (48 × 15 m)",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "Best Bazar is a supermarket in the New Zakho Complex, a new residential district in Zakho. It is one long, single-storey hall set along the street, with parking and a wide paved walk in front.\n\nThe façade is red brick under a dark tiled gable roof, trimmed with a light stone cornice. Tall arched windows with stone surrounds and keystones set an even rhythm along the walls, and at the gable end three arches rise to meet the roof line.\n\nThe entrances are framed by stepped stone portals that break the brick front and mark the doors from far down the street. Through the glass, the shelves stay in view, so the building reads as both a classic market hall and an open, everyday shop. The supermarket was built and is open in the complex today.",
+  "images": [
+    "img/bb-3.webp",
+    "img/bb-1.webp",
+    "img/bb-2.webp"
+  ],
+  "drawings": [
+    {
+      "src": "img/bb-elevation.webp",
+      "caption": "Side elevation"
+    }
+  ],
+  "hero": [
+    "img/bb-3.webp",
+    "img/bb-1.webp",
+    "img/bb-2.webp"
+  ]
 }
 ];
