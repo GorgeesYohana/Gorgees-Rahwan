@@ -518,5 +518,54 @@ window.PROJECTS = [
         "caption": "Plan and elevations"
       }
     ]
+  },
+  {
+    "slug": "master-bedroom-river-view",
+    "title": "Master Bedroom",
+    "location": "Zakho, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "A master bedroom on the first floor of a private villa in River View, a residential complex in Zakho. We produced the 3D visualization of the room and its wall details.\n\nThe bed wall is built from panels of soft marbled plaster framed in thin bronze lines, set between tall moulded panels with slim glass wall lights. A crystal chandelier of glass leaves hangs above a tufted velvet bench and a deep grey rug.\n\nOpposite, a matching panelled wall holds the screen above a low timber console, with walnut door frames and herringbone floors carrying the warm palette through the suite.",
+    "images": [
+      "img/rv21-1.webp",
+      "img/rv21-2.webp",
+      "img/rv21-3.webp",
+      "img/rv21-4.webp"
+    ],
+    "hero": [
+      "img/rv21-1.webp"
+    ],
+    "drawings": [
+      {
+        "src": "img/rv21-drawings.webp",
+        "caption": "Plan and wall details"
+      }
+    ]
+  },
+  {
+    "slug": "dressing-room-river-view",
+    "title": "Dressing Room",
+    "location": "Zakho, Iraq",
+    "country": "Iraq",
+    "type": "Residential",
+    "year": "2026",
+    "status": "Built",
+    "role": "3D visualization",
+    "software": "3ds Max, Corona Renderer",
+    "text": "The dressing room of the master suite in a private villa in River View, a residential complex in Zakho. We produced the 3D visualization.\n\nWalnut joinery lines the room from floor to ceiling, with glass-fronted cabinets for hanging, open shelves for bags and folded clothes, and lit niches for shoes.\n\nA curved dressing table with an oval mirror is set into the cabinetry, and a small velvet pouf and a crystal chandelier finish the space.",
+    "images": [
+      "img/rv22-1.webp",
+      "img/rv22-2.webp"
+    ],
+    "drawings": [
+      {
+        "src": "img/rv22-plan.webp",
+        "caption": "Plan"
+      }
+    ]
   }
 ];
