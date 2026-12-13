@@ -317,5 +317,27 @@ window.PROJECTS = [
     "img/k12-2.webp",
     "img/k12-1.webp"
   ]
+},
+{
+  "slug": "french-village-master-bedroom",
+  "title": "French Village Master Bedroom",
+  "location": "Duhok, Iraq",
+  "country": "Iraq",
+  "type": "Residential",
+  "year": "2024",
+  "status": "Built",
+  "role": "3D visualization",
+  "software": "3ds Max, Corona Renderer",
+  "text": "A master bedroom in French Village 2, one of the residential complexes of Duhok. The brief asked for a quiet, hotel-like room with a dressing area, in deep, muted tones.\n\nThe bed wall pairs soft grey plaster with tall walnut panels, framing a slate-blue velvet bed and bronze side tables with black-shaded lamps. A cascade of crystal strands hangs from the ceiling, and full-height sheer curtains soften the windows on both sides.\n\nOpposite, a walnut media wall with lit shelves floats above a black marble console. A glass-fronted wardrobe and dressing table sit beside it, with velvet armchairs and brushed brass details tying the dark woods and greys together.",
+  "images": [
+    "img/f13-1.webp",
+    "img/f13-2.webp",
+    "img/f13-3.webp"
+  ],
+  "hero": [
+    "img/f13-1.webp",
+    "img/f13-2.webp",
+    "img/f13-3.webp"
+  ]
 }
 ];
