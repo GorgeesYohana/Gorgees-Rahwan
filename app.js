@@ -32,10 +32,14 @@
     dolly: t => ({ x: .012 - .024 * ease(t), y: 0, push: .05 + .06 * ease(t) }),
     truck: t => ({ x: -.032 + .064 * ease(t), y: 0, push: .06 }),
     crane: t => ({ x: 0, y: .02 - .04 * ease(t), push: .05 + .03 * t }),
+    walkL: t => ({ x: .016 - .03 * ease(t), y: -.006 * t, push: .02 + .2 * ease(t) }),
+    walkR: t => ({ x: -.016 + .03 * ease(t), y: -.006 * t, push: .02 + .2 * ease(t) }),
     orbit: t => ({ x: .03 * Math.sin((ease(t) - .5) * 2.4), y: .006 * Math.cos(ease(t) * 3), push: .07 }),
   };
-  const gl = !reduce && (() => { try { const c = document.createElement("canvas"); return c.getContext("webgl", { premultipliedAlpha: false, antialias: false }) ? c : null; } catch (e) { return null; } })();
-  if (gl) startGL(gl); else startStill();
+  const glOK = !reduce && (() => { try { return !!document.createElement("canvas").getContext("webgl"); } catch (e) { return false; } })();
+  if (!glOK || !cinema(slides, heroSet, {
+    visible: () => !document.hidden && scrollY < innerHeight && !document.body.classList.contains("in-project"),
+    onShot: caption, shot: SHOT, fade: FADE })) startStill();
 
   function startStill() {
     heroSet.forEach((x, i) => { const im = new Image(); im.src = x.img; im.alt = ""; if (i) im.loading = "lazy"; slides.appendChild(im); });
@@ -45,9 +49,13 @@
     if (!reduce) setInterval(() => { if (!document.hidden && scrollY < innerHeight) next(); }, SHOT - FADE);
   }
 
-  function startGL(cv) {
-    const g = cv.getContext("webgl");
-    slides.appendChild(cv); cv.className = "hero-gl";
+  /* Cinema: plays a list of renders as camera shots in WebGL, cross-fading from one to the next.
+     shots = [{ img, depth, move }]. Returns a stop function, or null if WebGL is not available. */
+  function cinema(host, shots, { visible = () => true, onShot = () => {}, onReady = () => {}, shot = SHOT, fade = FADE, hold = false }) {
+    const cv = document.createElement("canvas");
+    const g = cv.getContext("webgl", { premultipliedAlpha: false, antialias: false });
+    if (!g) return null;
+    host.appendChild(cv); cv.className = "hero-gl";
     const vs = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}";
     const fs = `precision mediump float;varying vec2 v;uniform sampler2D img,dep;uniform vec2 cover,off;uniform float push,alpha;
       void main(){vec2 uv=(v-.5)*cover+.5;vec2 p=uv;float d=0.;
@@ -55,7 +63,7 @@
         gl_FragColor=vec4(texture2D(img,clamp(p,.001,.999)).rgb,alpha);}`;
     const sh = (t, src) => { const s = g.createShader(t); g.shaderSource(s, src); g.compileShader(s); return s; };
     const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, vs)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(pr);
-    if (!g.getProgramParameter(pr, g.LINK_STATUS)) { cv.remove(); return startStill(); }
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) { cv.remove(); return null; }
     g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
     g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
@@ -68,37 +76,46 @@
       g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
       g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, im); return t; };
     const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-    const ready = [];
+    const ready = []; let dead = false;
     const prep = async i => { if (ready[i] !== undefined) return ready[i];
-      ready[i] = null; const [im, dp] = await Promise.all([loadImg(heroSet[i].img), loadImg(heroSet[i].depth)]);
+      ready[i] = null; const [im, dp] = await Promise.all([loadImg(shots[i].img), loadImg(shots[i].depth)]);
+      if (dead) return false;
       try { ready[i] = im && dp ? { img: tex(im), dep: tex(dp), w: im.width, h: im.height } : false; } catch (e) { ready[i] = false; } return ready[i]; };
     const size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); g.viewport(0, 0, cv.width, cv.height); };
     addEventListener("resize", size);
     const draw = (i, t, a) => { const r = ready[i]; if (!r) return;
       const ca = cv.width / cv.height, ia = r.w / r.h;
       g.uniform2f(U("cover"), ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
-      const m = MOVES[heroSet[i].move](clamp(t));
+      const m = MOVES[shots[i].move](clamp(t));
       g.uniform2f(U("off"), m.x, m.y); g.uniform1f(U("push"), m.push); g.uniform1f(U("alpha"), a);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, r.img); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, r.dep);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4); };
-    let cur = 0, start = 0, paused = 0;
+    let cur = 0, start = 0, paused = 0, raf = 0, user = false;
+    const n = shots.length;
     (async () => {
-      if (!(await prep(0))) { cv.remove(); return startStill(); } size(); start = performance.now(); caption(0); cv.classList.add("on");
-      prep(1);
+      if (!(await prep(0)) || dead) { cv.remove(); return; }
+      size(); start = performance.now(); onShot(0); cv.classList.add("on"); onReady();
+      if (n > 1) prep(1);
       const loop = now => {
-        const visible = !document.hidden && scrollY < innerHeight && !document.body.classList.contains("in-project");
-        if (!visible) { if (!paused) paused = now; requestAnimationFrame(loop); return; }
+        if (dead) return;
+        if (user || !visible()) { if (!paused) paused = now; raf = requestAnimationFrame(loop); return; }
         if (paused) { start += now - paused; paused = 0; }
         let el = now - start;
-        const nx = (cur + 1) % heroSet.length;
-        if (el > SHOT && ready[nx]) { cur = nx; start += SHOT - FADE; el -= SHOT - FADE; caption(cur); prep((cur + 1) % heroSet.length); }
+        const nx = (cur + 1) % n;
+        if (n > 1 && el > shot && ready[nx]) { cur = nx; start += shot - fade; el -= shot - fade; onShot(cur); prep((cur + 1) % n); }
         g.clearColor(.13, .13, .13, 1); g.clear(g.COLOR_BUFFER_BIT);
-        draw(cur, el / SHOT, 1);
-        if (el > SHOT - FADE && ready[nx]) draw(nx, (el - SHOT + FADE) / SHOT, clamp((el - (SHOT - FADE)) / FADE));
-        requestAnimationFrame(loop);
+        draw(cur, el / shot, 1);
+        if (n > 1 && el > shot - fade && ready[nx]) draw(nx, (el - shot + fade) / shot, clamp((el - (shot - fade)) / fade));
+        if (n === 1 && hold && el > shot) { start = now - shot; }
+        raf = requestAnimationFrame(loop);
       };
-      requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     })();
+    const ctl = () => { dead = true; cancelAnimationFrame(raf); removeEventListener("resize", size);
+      const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); cv.remove(); };
+    ctl.pause = v => { user = v; };
+    ctl.index = () => cur;
+    return ctl;
   }
 
   /* Top bar: solid after the hero, hides on scroll down */
@@ -244,14 +261,19 @@
 
   /* Project pages */
   const view = $("#project");
-  let lastScroll = 0;
-  function renderProject(slug) {
+  let lastScroll = 0, walk = null, cameFrom = null;
+  const WALK = ["walkL", "push", "walkR", "dolly"];
+  function renderProject(slug, shared) {
     const i = P.findIndex(p => p.slug === slug);
     if (i < 0) return closeProject();
     const p = P[i], n = P[(i + 1) % P.length];
     if (!document.body.classList.contains("in-project")) lastScroll = scrollY;
+    if (walk) { walk(); walk = null; }
+    const many = p.images.length > 1;
     view.innerHTML = `
-      <div class="p-hero"><img src="${fit(p.images[0], 1600)}"${srcset(p.images[0])} sizes="100vw" alt="${esc(p.title)}, ${esc(p.location)}"></div>
+      <div class="p-hero${shared ? " no-intro" : ""}"><img src="${fit(p.images[0], 1600)}"${srcset(p.images[0])} sizes="100vw" alt="${esc(p.title)}, ${esc(p.location)}">
+        <div class="walk" hidden><span class="walk-label">${many ? "Walking through" : "Camera"}</span><span class="walk-n" aria-live="off">${many ? `1 / ${p.images.length}` : ""}</span><span class="walk-bar"><i></i></span><button class="walk-pause" aria-pressed="false">Pause</button></div>
+      </div>
       <div class="p-head">
         <a class="p-back" href="#work">Back to all projects</a>
         <h1>${esc(p.title)}</h1>
@@ -264,25 +286,118 @@
     view.hidden = false;
     document.body.classList.add("in-project");
     document.title = `${p.title} | Avahî Studio`;
-    scrollTo(0, 0);
+    scrollTo({ top: 0, behavior: "instant" });
     const h1 = $("h1", view); h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true });
     view.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(p.images, +b.dataset.k)));
-    $(".p-hero img", view).addEventListener("click", () => openLb(p.images, 0));
+    const hero = $(".p-hero", view);
+
+    /* Walk-through: the project's renders play one after another as slow forward camera moves,
+       as if walking through the rooms. Starts after the opening, pauses when scrolled away. */
+    const SH = 6800, FD = 1800;
+    const hud = $(".walk", hero), num = $(".walk-n", hero), barI = $(".walk-bar i", hero), pauseBtn = $(".walk-pause", hero);
+    barI.style.animationDuration = (many ? SH - FD : SH) + "ms";
+    const px = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) / 1.15;
+    const shots = p.images.map((src, k) => ({ img: fit(src, px), depth: "img/depth/" + src.split("/").pop(), move: WALK[k % WALK.length] }));
+    if (glOK) setTimeout(() => {
+      if (!hero.isConnected) return;
+      walk = cinema(hero, shots, {
+        shot: SH, fade: FD, hold: !many,
+        visible: () => !document.hidden && scrollY < hero.offsetHeight * .9 && lb.hidden,
+        onReady: () => { hud.hidden = false; },
+        onShot: k => { num.textContent = many ? `${k + 1} / ${p.images.length}` : ""; barI.classList.remove("run"); void barI.offsetWidth; barI.classList.add("run"); },
+      });
+    }, shared ? 700 : 1300);
+    pauseBtn.addEventListener("click", e => { e.stopPropagation(); if (!walk) return;
+      const on = pauseBtn.getAttribute("aria-pressed") !== "true";
+      pauseBtn.setAttribute("aria-pressed", on); pauseBtn.textContent = on ? "Play" : "Pause"; hero.classList.toggle("paused", on); walk.pause(on); });
+    hero.addEventListener("click", () => openLb(p.images, walk ? walk.index() : 0));
   }
   function closeProject(target) {
     const wasOpen = document.body.classList.contains("in-project");
-    if (wasOpen) { view.hidden = true; view.innerHTML = ""; document.body.classList.remove("in-project"); document.title = "Avahî Studio | Architecture and 3D visualization, Duhok"; }
+    if (wasOpen) { if (walk) { walk(); walk = null; } view.hidden = true; view.innerHTML = ""; document.body.classList.remove("in-project"); document.title = "Avahî Studio | Architecture and 3D visualization, Duhok"; }
     const el = target && document.getElementById(target);
+    if (wasOpen && cameFrom) { const t = document.querySelector(`#featGrid a[href="#project-${cameFrom}"]`) || document.querySelector(`#allList a[href="#project-${cameFrom}"]`);
+      if (t && !t.closest("[hidden]")) { scrollTo({ top: lastScroll, behavior: "instant" }); const r = t.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) t.scrollIntoView({ block: "center", behavior: "instant" }); return; } }
     if (el) el.scrollIntoView({ behavior: wasOpen ? "instant" : "smooth" });
-    else if (wasOpen) scrollTo(0, lastScroll);
+    else if (wasOpen) scrollTo({ top: lastScroll, behavior: "instant" });
   }
-  function route() {
+  function route(shared) {
     const m = location.hash.match(/^#project-(.+)$/);
-    if (m) renderProject(decodeURIComponent(m[1]));
-    else closeProject(location.hash.slice(1));
+    if (m) { renderProject(decodeURIComponent(m[1]), shared); cameFrom = decodeURIComponent(m[1]); }
+    else { closeProject(location.hash.slice(1)); cameFrom = null; }
   }
-  addEventListener("hashchange", route);
+
+  /* Page transitions. Opening a project: the picture you clicked grows into the project's first image.
+     Going back: the project image shrinks into its place on the home page.
+     Anything else (next project, menu links from a project): the new page opens through the Avahî arch. */
+  let clicked = null;
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); clicked = a; }, true);
+  const vtName = (el, on) => { if (el) el.style.viewTransitionName = on ? "proj" : ""; };
+  const visibleImg = a => { const im = a && a.querySelector("img"); if (!im) return null;
+    const r = im.getBoundingClientRect(); return r.width > 8 && getComputedStyle(im).visibility !== "hidden" && r.bottom > 0 && r.top < innerHeight ? im : null; };
+  addEventListener("hashchange", () => {
+    const toProject = /^#project-/.test(location.hash), inProject = document.body.classList.contains("in-project");
+    if (!document.startViewTransition || reduce || (!toProject && !inProject)) return route();
+    const root = document.documentElement;
+    let oldEl = null, kind = "arch";
+    if (toProject && !inProject) oldEl = visibleImg(clicked);
+    if (!toProject && inProject) oldEl = $(".p-hero", view);
+    const prevSlug = cameFrom;
+    if (oldEl) { vtName(oldEl, true); kind = "share"; }
+    root.classList.add("vt-" + kind);
+    let newEl = null;
+    const t = document.startViewTransition(() => {
+      vtName(oldEl, false);
+      route(kind === "share");
+      if (kind !== "share") return;
+      if (toProject) newEl = $(".p-hero", view);
+      else { const a = document.querySelector(`#featGrid a[href="#project-${prevSlug}"]`) || document.querySelector(`#allList a[href="#project-${prevSlug}"]`); newEl = visibleImg(a); }
+      if (newEl) vtName(newEl, true); else { root.classList.remove("vt-share"); root.classList.add("vt-arch"); }
+    });
+    t.finished.finally(() => { vtName(newEl, false); root.classList.remove("vt-share", "vt-arch"); clicked = null; });
+  });
   route();
+
+  /* Phone and tablet menu: opens through the Avahî arch, links rise one by one */
+  {
+    const btn = $("#menuBtn"), menu = $("#menu"), word = $(".menu-word", btn);
+    const rest = [$("main"), $("#project"), $(".foot")];
+    let closeT = 0;
+    const setOpen = open => {
+      clearTimeout(closeT);
+      btn.setAttribute("aria-expanded", open); word.textContent = open ? "Close" : "Menu";
+      document.documentElement.classList.toggle("menu-open", open);
+      rest.forEach(el => el.inert = open);
+      if (open) { menu.hidden = false; bar.classList.remove("away"); requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("open"))); setTimeout(() => $("a", menu).focus({ preventScroll: true }), 350); }
+      else { menu.classList.remove("open"); closeT = setTimeout(() => { menu.hidden = true; }, reduce ? 0 : 600); }
+    };
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); } });
+    matchMedia("(min-width: 1001px)").addEventListener("change", e => { if (e.matches && !menu.hidden) setOpen(false); });
+  }
+
+  /* Filter the full project list by type. Rows glide to their new places. */
+  {
+    const chips = $("#chips"), rows = [...$("#allList").children];
+    const order = ["Landscape", "Hospitality", "Commercial", "Retail", "Healthcare", "Residential"];
+    const types = [...new Set(P.map(p => p.type))].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+    const count = t => P.filter(p => p.type === t).length;
+    chips.innerHTML = [["All", P.length], ...types.map(t => [t, count(t)])].map(([t, c], i) =>
+      `<button class="chip" aria-pressed="${!i}" data-t="${esc(t)}">${esc(t)}<sup>${c}</sup></button>`).join("");
+    rows.forEach((li, i) => { li.dataset.t = P[i].type; });
+    const apply = t => rows.forEach(li => { li.hidden = t !== "All" && li.dataset.t !== t; });
+    chips.addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b || b.getAttribute("aria-pressed") === "true") return;
+      chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+      const t = b.dataset.t;
+      if (!document.startViewTransition || reduce) return apply(t);
+      document.documentElement.classList.add("vt-list");
+      rows.forEach((li, i) => li.style.viewTransitionName = "row" + i);
+      const vt = document.startViewTransition(() => apply(t));
+      vt.finished.finally(() => { rows.forEach(li => li.style.viewTransitionName = ""); document.documentElement.classList.remove("vt-list"); });
+    });
+  }
 
   /* Lightbox */
   const lb = $("#lightbox"), lbImg = $("img", lb);
