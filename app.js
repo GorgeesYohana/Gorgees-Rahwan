@@ -6,10 +6,18 @@
   const bySlug = s => P.find(p => p.slug === s);
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
+  /* Smaller copies of each render live in img/s (800 px) and img/m (1600 px); the browser picks the one that fits */
+  const W = window.IMG_W || {};
+  const fit = (src, w) => { const f = src.split("/").pop(), full = W[f]; if (!full || !/^img\/[^/]+$/.test(src)) return src;
+    return w <= 800 ? "img/s/" + f : w <= 1600 && full > 1600 ? "img/m/" + f : src; };
+  const srcset = src => { const f = src.split("/").pop(), full = W[f]; if (!full || !/^img\/[^/]+$/.test(src)) return "";
+    return ` srcset="img/s/${f} 800w,${full > 1600 ? ` img/m/${f} 1600w,` : ""} ${src} ${full}w"`; };
+
   /* Hero: each render moves like a camera shot. A depth map of the render
      drives a WebGL parallax, so near objects move more than far ones. */
   const MOVE_ORDER = ["push", "truck", "dolly", "crane", "orbit"];
-  const heroSet = P.flatMap(p => (p.hero || []).map(img => ({ p, img, depth: "img/depth/" + img.split("/").pop() })))
+  const heroPx = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) / 1.15;
+  const heroSet = P.flatMap(p => (p.hero || []).map(img => ({ p, img: fit(img, heroPx), depth: "img/depth/" + img.split("/").pop() })))
     .map((x, i) => ({ ...x, move: MOVE_ORDER[i % MOVE_ORDER.length] }));
   const SHOT = 8400, FADE = 1400; // each shot plays 8.4 s; a new one starts every 7 s
   const slides = $("#heroSlides"), nowT = $("#nowTitle"), nowP = $("#nowPlace"), nowBar = $("#nowBar");
@@ -131,10 +139,10 @@
   $("#featGrid").classList.toggle("solo", feat.length === 1);
   $("#featGrid").innerHTML = feat.map(p => `
     <a class="tile" href="#project-${p.slug}">
-      <div class="ph arch"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy"><span class="view" aria-hidden="true">View</span></div>
+      <div class="ph arch"><img src="${fit(p.images[0], 1600)}"${srcset(p.images[0])} sizes="(max-width: 760px) 100vw, 50vw" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy"><span class="view" aria-hidden="true">View</span></div>
       <div class="cap"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.location)}, ${esc(p.type)}</span></div>
     </a>`).join("");
-  $("#allList").innerHTML = P.map(p => `<li><a href="#project-${p.slug}"><strong>${esc(p.title)}</strong><span>${esc(p.location)}</span><span>${esc(p.type)}</span><img src="${p.images[0]}" alt="" loading="lazy"></a></li>`).join("");
+  $("#allList").innerHTML = P.map(p => `<li><a href="#project-${p.slug}"><strong>${esc(p.title)}</strong><span>${esc(p.location)}</span><span>${esc(p.type)}</span><img src="${fit(p.images[0], 800)}" alt="" loading="lazy"></a></li>`).join("");
   const more = $("#moreBtn"), all = $("#all");
   more.addEventListener("click", () => {
     const open = all.hidden; all.hidden = !open;
@@ -182,7 +190,7 @@
     });
     addEventListener("scroll", () => { if (on) { on = false; fl.classList.remove("on"); } }, { passive: true });
   }
-  floater([...$("#servList").querySelectorAll("li")], li => li.dataset.img);
+  floater([...$("#servList").querySelectorAll("li")], li => fit(li.dataset.img, 800));
   floater([...$("#allList").querySelectorAll("a")], a => $("img", a).getAttribute("src"));
 
   /* Arch reveal: every render opens out of the Avahî arch as it scrolls into view, then settles into a rectangle */
@@ -243,15 +251,15 @@
     const p = P[i], n = P[(i + 1) % P.length];
     if (!document.body.classList.contains("in-project")) lastScroll = scrollY;
     view.innerHTML = `
-      <div class="p-hero"><img src="${p.images[0]}" alt="${esc(p.title)}, ${esc(p.location)}"></div>
+      <div class="p-hero"><img src="${fit(p.images[0], 1600)}"${srcset(p.images[0])} sizes="100vw" alt="${esc(p.title)}, ${esc(p.location)}"></div>
       <div class="p-head">
         <a class="p-back" href="#work">Back to all projects</a>
         <h1>${esc(p.title)}</h1>
         <dl class="p-meta">${[["Year", p.year], ["Location", p.location], ["Type of project", p.type], ["Area", p.area], ["Capacity", p.capacity], ["Our role", p.role], ["Status", p.status], ["Software", p.software]].filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         <div class="desc">${String(p.text).split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
       </div>
-      <div class="gallery">${p.images.slice(1).map((src, k) => `<button class="arch" data-k="${k + 1}" aria-label="Open image ${k + 2} of ${p.images.length}"><img src="${src}" alt="${esc(p.title)}, view ${k + 2}" loading="lazy"></button>`).join("")}</div>
-      ${(p.drawings || []).map(dr => `<figure class="p-plan"><figcaption>${esc(dr.caption)}</figcaption><img src="${dr.src}" alt="${esc(dr.caption)}, ${esc(p.title)}" loading="lazy"></figure>`).join("")}
+      <div class="gallery">${p.images.slice(1).map((src, k) => `<button class="arch" data-k="${k + 1}" aria-label="Open image ${k + 2} of ${p.images.length}"><img src="${fit(src, 1600)}"${srcset(src)} sizes="(max-width: 760px) 100vw, 90vw" alt="${esc(p.title)}, view ${k + 2}" loading="lazy"></button>`).join("")}</div>
+      ${(p.drawings || []).map(dr => `<figure class="p-plan"><figcaption>${esc(dr.caption)}</figcaption><img src="${fit(dr.src, 1600)}"${srcset(dr.src)} sizes="100vw" alt="${esc(dr.caption)}, ${esc(p.title)}" loading="lazy"></figure>`).join("")}
       <a class="p-next" href="#project-${n.slug}"><small>Next project</small><strong>${esc(n.title)}</strong></a>`;
     view.hidden = false;
     document.body.classList.add("in-project");
@@ -286,6 +294,12 @@
   $(".lb-prev", lb).onclick = () => { k = (k - 1 + set.length) % set.length; show(); };
   $(".lb-next", lb).onclick = () => { k = (k + 1) % set.length; show(); };
   lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  /* Swipe left or right to change image on phones */
+  let sx = null, sy = 0;
+  lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", e => { if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) $(dx < 0 ? ".lb-next" : ".lb-prev", lb).click(); }, { passive: true });
   addEventListener("keydown", e => {
     if (lb.hidden) return;
     if (e.key === "Escape") closeLb();
