@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Avahî Studio", "url": "https://avahistudio.github.io/avahistudio/", "image": "https://avahistudio.github.io/avahistudio/img/og.jpg", "logo": "https://avahistudio.github.io/avahistudio/android-chrome-512.png", "description": "Architecture, interior design and photoreal 3D visualization studio in Duhok, Kurdistan Region of Iraq.", "email": "mailto:gorgees.yohana@gmail.com", "telephone": "+9647507802121", "address": {"@type": "PostalAddress", "addressLocality": "Duhok", "addressRegion": "Kurdistan Region", "addressCountry": "IQ"}, "areaServed": ["Iraq", "Türkiye"], "founder": {"@type": "Person", "name": "Gorgees Rahwan Yohana", "jobTitle": "Architect"}}</script>
 <link rel="preload" as="image" href="img/m/n14-1.webp" media="(max-width: 760px), (max-resolution: 1.4dppx)">
 <link rel="preload" as="image" href="img/n14-1.webp" media="(min-width: 761px) and (min-resolution: 1.5dppx)">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <script>try{if(!sessionStorage.avahiIntro&&!/^#project-/.test(location.hash)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("opening","lock");sessionStorage.avahiIntro=1}}catch(e){}</script>
 </head>
 <body>
@@ -38,7 +38,24 @@
     <a href="#contact">Contact</a>
   </nav>
   <a class="btn btn-line bar-cta" href="#contact">Start a project</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="menu-lines" aria-hidden="true"><i></i><i></i></span><span class="menu-word">Menu</span></button>
 </header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Main menu">
+    <ul class="menu-list">
+      <li><a href="#work"><small>01</small>Work</a></li>
+      <li><a href="#services"><small>02</small>Services</a></li>
+      <li><a href="#about"><small>03</small>About</a></li>
+      <li><a href="#contact"><small>04</small>Contact</a></li>
+    </ul>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-sand" href="#contact">Start a project</a>
+    <a href="mailto:gorgees.yohana@gmail.com">gorgees.yohana@gmail.com</a>
+    <a href="tel:+9647507802121">+964 750 780 2121</a>
+  </div>
+</div>
 
 <main id="home">
   <section class="hero" id="top" aria-label="Introduction">
@@ -81,6 +98,7 @@
     <div class="feat-grid" id="featGrid"></div>
     <div class="all" id="all" hidden>
       <h3 class="all-title">All projects</h3>
+      <div class="chips" id="chips" role="group" aria-label="Filter projects by type"></div>
       <ul class="all-list" id="allList"></ul>
     </div>
     <button class="btn btn-dark more" id="moreBtn" aria-expanded="false" aria-controls="all">See all projects</button>
@@ -163,7 +181,7 @@
 </footer>
 
 <script src="img/sizes.js?v=34"></script>
-<script src="projects.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="projects.js?v=35"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>
